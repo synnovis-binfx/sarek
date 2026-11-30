@@ -47,7 +47,7 @@ mosdepth_quantize: "0:5:100:200:300:400:500:600:700:800"
 samtools_depth: "-q 15 -J -d 0"
 snv_consensus_calling: true
 consensus_min_count: 2
-fgbio_consensus: '--error-rate-pre-umi 45 --error-rate-post-umi 40'
+fgbio_consensus: '--error-rate-pre-umi 45 --error-rate-post-umi 45'
 fgBioFilter_minReads: '1'
 fgBioFilter_minBaseq: '25'
 fgBioFilter_maxBaseErrorRate: '0.15'

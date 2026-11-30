@@ -215,7 +215,7 @@ consensus_min_count: 2
 
 ### `fgbio_consensus`, `fgBioFilter_minReads`, `fgBioFilter_minBaseq`, & `fgBioFilter_maxBaseErrorRate`
 ```yaml
-fgbio_consensus: '--error-rate-pre-umi 45 --error-rate-post-umi 40'
+fgbio_consensus: '--error-rate-pre-umi 45 --error-rate-post-umi 45'
 fgBioFilter_minReads: '1'
 fgBioFilter_minBaseq: '25'
 fgBioFilter_maxBaseErrorRate: '0.15'
@@ -224,4 +224,5 @@ json_sqvd: true
 *   Best estimate of appropriate settings for low duplication level aviti data and how downstream variant callers use data. To be assessed in validation work.
 *   `min reads = 1` per consensus as this is low dupl data with very little duplication. Still duplication may occur heavily at specific target regions warranting use. Off target also bringing this avg global figure down. TBC with lab on increasing duplication level (eg use of less input, less number per seq batch to increase seq depth).
 *   `maxBaseErrorRate`: default for this parameter is 0.1 (a strict 10% maximum error rate). By raising it to 0.15 (15%), makes consensus filtering more permissive to address low dup singleton data with more chance of low quality scores by fgbio downgrading.
-*   Singletons/low duplication and Aviti high quality: pre-UMI error prior is set to 45, no singleton read will exit Fgbio with a quality score higher than Q45, keeping its trust realistically capped. Post-umi 40 also with Aviti high quality data in mind (unlikely even with singleton that error happened post umi/adapter ligation eg in any pcr or sequencing reactions). Actually this is default when using min-reads = 1. To be validated against.
+*   Singletons/low duplication and Aviti high quality: pre-UMI error prior is set to 45, no singleton read will exit Fgbio with a quality score higher than Q45, keeping its trust realistically capped. Post-umi 45 also with Aviti high quality data in mind (unlikely even with singleton that error happened post umi/adapter ligation eg in any pcr or sequencing reactions); this will minimally penalize/reduce aviti raw base qualities for singleton. Penalties for duplicates with disagreeing base will be greater . 40 is default when using min-reads = 1. To be validated against.
+*   `NOTE`: Currently, around 3-5% of bases are masked as `N's` by Fgbio (below q25 being for downstream FilterConsensusReads `fgBioFilter_minBaseq: 25` ) . Many of these are sctually already below q10 in raw aviti data - belived to be typical for aviti data scoring system (reads with any quality doubt distigushed sharply in element base calling vs illumina gradual quality decline) 
