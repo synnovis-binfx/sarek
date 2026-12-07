@@ -1,22 +1,25 @@
 {
     "-profile test --filter_vcfs --snv_consensus_calling --normalize_vcfs --tools mpileup,mutect2,strelka (germline + somatic)": {
         "content": [
-            64,
+            65,
             {
                 "ADD_INFO_TO_VCF": {
                     "gawk": "5.3.0"
                 },
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_ISEC": {
-                    "bcftools": 1.22
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "BEDTOOLS_SORT": {
+                    "bedtools": "2.31.1"
                 },
                 "CONSENSUS_FROM_SITES": {
                     "gawk": "mawk 1.3.4 20240123",
@@ -25,23 +28,27 @@
                 "CREATE_INTERVALS_BED": {
                     "gawk": "5.3.0"
                 },
+                "FILTERMUTECTCALLS": {
+                    "gatk4": "4.7.0.0"
+                },
                 "FILTER_VCFS": {
-                    "bcftools": 1.22
+                    "bcftools": "1.23.1"
                 },
                 "GATK4_CREATESEQUENCEDICTIONARY": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "LEARNREADORIENTATIONMODEL": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "MOSDEPTH": {
-                    "mosdepth": "0.3.10"
+                    "gzip": "1.14",
+                    "mosdepth": "0.3.14"
                 },
-                "MUTECT2_PAIRED": {
-                    "gatk4": "4.6.1.0"
+                "MUTECT2": {
+                    "gatk4": "4.7.0.0"
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.21
+                    "samtools": "1.24"
                 },
                 "STRELKA_SINGLE": {
                     "strelka": "2.9.10"
@@ -50,28 +57,38 @@
                     "strelka": "2.9.10"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_COMBINED": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_SPLIT": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_EXT_VCF": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "VCFS_NORM": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "VCFS_NORM_SORT": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "VCFTOOLS_SUMMARY": {
+                    "vcftools": "0.1.17"
                 },
                 "VCFTOOLS_TSTV_COUNT": {
-                    "vcftools": "0.1.16"
+                    "vcftools": "0.1.17"
+                },
+                "VCFTOOLS_TSTV_QUAL": {
+                    "vcftools": "0.1.17"
                 }
             },
             [
                 "csv",
                 "csv/variantcalled.csv",
                 "multiqc",
+                "multiqc/index.json",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.txt",
                 "multiqc/multiqc_data/bcftools_stats_indel-lengths.txt",
@@ -97,6 +114,7 @@
                 "multiqc/multiqc_data/multiqc_sources.txt",
                 "multiqc/multiqc_data/samtools-stats-dp.txt",
                 "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_data/samtools_insert_size.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_count.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_qual.txt",
                 "multiqc/multiqc_plots",
@@ -116,6 +134,7 @@
                 "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_insert_size.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_count.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_qual.pdf",
                 "multiqc/multiqc_plots/png",
@@ -134,6 +153,7 @@
                 "multiqc/multiqc_plots/png/samtools-stats-dp.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/png/samtools_insert_size.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_count.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_qual.png",
                 "multiqc/multiqc_plots/svg",
@@ -152,6 +172,7 @@
                 "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/samtools_insert_size.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_count.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_qual.svg",
                 "multiqc/multiqc_report.html",
@@ -166,7 +187,7 @@
                 "reports/bcftools/bcftools/sample3/sample3.bcftools.bcftools_stats.txt",
                 "reports/bcftools/mutect2",
                 "reports/bcftools/mutect2/sample4_vs_sample3",
-                "reports/bcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.bcftools_stats.txt",
+                "reports/bcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.bcftools_stats.txt",
                 "reports/bcftools/strelka",
                 "reports/bcftools/strelka/sample3",
                 "reports/bcftools/strelka/sample3/sample3.strelka.variants.bcftools_stats.txt",
@@ -203,9 +224,9 @@
                 "reports/vcftools/bcftools/sample3/sample3.bcftools.TsTv.qual",
                 "reports/vcftools/mutect2",
                 "reports/vcftools/mutect2/sample4_vs_sample3",
-                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.FILTER.summary",
-                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.TsTv.count",
-                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.TsTv.qual",
+                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.FILTER.summary",
+                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.TsTv.count",
+                "reports/vcftools/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.TsTv.qual",
                 "reports/vcftools/strelka",
                 "reports/vcftools/strelka/sample3",
                 "reports/vcftools/strelka/sample3/sample3.strelka.variants.FILTER.summary",
@@ -235,8 +256,6 @@
                 "variant_calling/consensus/sample3/sample3_consensus/README.txt",
                 "variant_calling/consensus/sample3/sample3_consensus/sites.txt",
                 "variant_calling/consensus/sample4_vs_sample3",
-                "variant_calling/consensus/sample4_vs_sample3/sample4_vs_sample3.consensus.vcf.gz",
-                "variant_calling/consensus/sample4_vs_sample3/sample4_vs_sample3.consensus.vcf.gz.tbi",
                 "variant_calling/consensus/sample4_vs_sample3/sample4_vs_sample3_consensus",
                 "variant_calling/consensus/sample4_vs_sample3/sample4_vs_sample3_consensus/0000.vcf.gz",
                 "variant_calling/consensus/sample4_vs_sample3/sample4_vs_sample3_consensus/0000.vcf.gz.tbi",
@@ -251,8 +270,8 @@
                 "variant_calling/filtered/sample3/sample3.strelka.variants.bcftools_filtered.vcf.gz",
                 "variant_calling/filtered/sample3/sample3.strelka.variants.bcftools_filtered.vcf.gz.tbi",
                 "variant_calling/filtered/sample4_vs_sample3",
-                "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.mutect2.bcftools_filtered.vcf.gz",
-                "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.mutect2.bcftools_filtered.vcf.gz.tbi",
+                "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.bcftools_filtered.vcf.gz",
+                "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.bcftools_filtered.vcf.gz.tbi",
                 "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.vcf.gz",
                 "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.vcf.gz.tbi",
                 "variant_calling/filtered/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_snvs.bcftools_filtered.vcf.gz",
@@ -260,6 +279,9 @@
                 "variant_calling/mutect2",
                 "variant_calling/mutect2/sample4_vs_sample3",
                 "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.artifactprior.tar.gz",
+                "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.vcf.gz",
+                "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.vcf.gz.filteringStats.tsv",
+                "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.vcf.gz.tbi",
                 "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.vcf.gz",
                 "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.vcf.gz.stats",
                 "variant_calling/mutect2/sample4_vs_sample3/sample4_vs_sample3.mutect2.vcf.gz.tbi",
@@ -270,8 +292,8 @@
                 "variant_calling/normalized/sample3/sample3.strelka.variants.bcftools_filtered.norm.sorted.vcf.gz",
                 "variant_calling/normalized/sample3/sample3.strelka.variants.bcftools_filtered.norm.sorted.vcf.gz.tbi",
                 "variant_calling/normalized/sample4_vs_sample3",
-                "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.mutect2.bcftools_filtered.norm.sorted.vcf.gz",
-                "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.mutect2.bcftools_filtered.norm.sorted.vcf.gz.tbi",
+                "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.bcftools_filtered.norm.sorted.vcf.gz",
+                "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.mutect2.filtered.bcftools_filtered.norm.sorted.vcf.gz.tbi",
                 "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.norm.sorted.vcf.gz",
                 "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.norm.sorted.vcf.gz.tbi",
                 "variant_calling/normalized/sample4_vs_sample3/sample4_vs_sample3.strelka.somatic_snvs.bcftools_filtered.norm.sorted.vcf.gz",
@@ -293,37 +315,39 @@
                 "mosdepth-cumcoverage-dist-id.txt:md5,cb7468f51b8be1230fb3ac5b130be31f",
                 "mosdepth_perchrom.txt:md5,4ee05f71086179b42a01cd2fb450346f",
                 "multiqc_citations.txt:md5,d40980f61eb64026d58102841b7f3860",
-                "samtools-stats-dp.txt:md5,e0a8d8867064083908a8ca1ea782d7ac",
+                "samtools-stats-dp.txt:md5,bf6d30315fd7608b97b2a4eb1dc71fdc",
                 "samtools_alignment_plot.txt:md5,f4b1a7cef760291172144a8614b4a1cd",
-                "sample3.bcftools.bcftools_stats.txt:md5,bd86ded3843a217d429b34edd22a9a4e",
-                "sample4_vs_sample3.mutect2.bcftools_stats.txt:md5,65bc65858d3dfa1d8913119850626823",
-                "sample3.strelka.variants.bcftools_stats.txt:md5,6d4d032ba146941cb226765aaed9d67f",
-                "sample4_vs_sample3.strelka.somatic_indels.bcftools_stats.txt:md5,62c6123f6494c3cdbd42dc7230e757b3",
-                "sample4_vs_sample3.strelka.somatic_snvs.bcftools_stats.txt:md5,8404ea88658fbc41d447ba20bf46dd0a",
+                "samtools_insert_size.txt:md5,8fa108dcbe0da42e9425dd125fe22905",
+                "sample3.bcftools.bcftools_stats.txt:md5,bb4018e2ec62ab957867c4f55ce626b8",
+                "sample4_vs_sample3.mutect2.filtered.bcftools_stats.txt:md5,ef2f52e9bd9793547bb43a3828f8304c",
+                "sample3.strelka.variants.bcftools_stats.txt:md5,2c40e667f6ee75761fe6c3b33dda0679",
+                "sample4_vs_sample3.strelka.somatic_indels.bcftools_stats.txt:md5,0092bfd1833160732c4e3180a2a8d54d",
+                "sample4_vs_sample3.strelka.somatic_snvs.bcftools_stats.txt:md5,91f318ab5e6b017554f8f72866c6a5bd",
                 "sample3.recal.mosdepth.global.dist.txt:md5,69e29702ef01fd8f6c7a5468fc35a16a",
                 "sample3.recal.mosdepth.region.dist.txt:md5,6ec49cd7d510c2eb3d9d90fdb79b783a",
                 "sample3.recal.mosdepth.summary.txt:md5,103098d0bf76ed82d2b87d5f242b099a",
                 "sample3.recal.per-base.bed.gz:md5,297f96648928d0ca5184223fb9941e7c",
-                "sample3.recal.per-base.bed.gz.csi:md5,c67dcd711b096eb42f43784d5eadbc0d",
+                "sample3.recal.per-base.bed.gz.csi:md5,68451158beb41ef7fcd07821fe3a52b4",
                 "sample3.recal.regions.bed.gz:md5,314ce8d7273eff353072108aa77c327c",
-                "sample3.recal.regions.bed.gz.csi:md5,9cb0ad7039a3b703d16ca7d5b835c0ee",
+                "sample3.recal.regions.bed.gz.csi:md5,2c9ca91a9535113038c59b6e408e0818",
                 "sample4.recal.mosdepth.global.dist.txt:md5,f2dcd00a64947c49e8e4b93c2f4fbf27",
                 "sample4.recal.mosdepth.region.dist.txt:md5,39005ffaac22871ffaaf19656fe69c5b",
                 "sample4.recal.mosdepth.summary.txt:md5,68d4b98f17361fddf73052ead34fa370",
                 "sample4.recal.per-base.bed.gz:md5,39a1bc436aa8546c26faedbe94cb676c",
-                "sample4.recal.per-base.bed.gz.csi:md5,cfb07b0ba46e8468b4342edb243536f3",
+                "sample4.recal.per-base.bed.gz.csi:md5,8964f1acc52b73fe72deffcd39e98d78",
                 "sample4.recal.regions.bed.gz:md5,b7561bc56a955f7db0f11e67e2ec0386",
-                "sample4.recal.regions.bed.gz.csi:md5,393c2749068304d8545b501b9d4658e4",
+                "sample4.recal.regions.bed.gz.csi:md5,2c9ca91a9535113038c59b6e408e0818",
                 "sample3.bcftools.FILTER.summary:md5,9b62595b026decf12e9198d531e4307a",
                 "sample3.bcftools.TsTv.count:md5,6c937125d7bac4c491bea50f18cba43a",
-                "sample4_vs_sample3.mutect2.FILTER.summary:md5,cac64448be577632a614af62a23af34a",
-                "sample4_vs_sample3.mutect2.TsTv.count:md5,3739f24da2d2019cc4bc2821e30658eb",
+                "sample4_vs_sample3.mutect2.filtered.FILTER.summary:md5,b25d4d2a64f9590d0ffb119fd3adb06e",
+                "sample4_vs_sample3.mutect2.filtered.TsTv.count:md5,3739f24da2d2019cc4bc2821e30658eb",
                 "sample3.strelka.variants.FILTER.summary:md5,2048a5de0201a6052c988a0189979a5f",
                 "sample3.strelka.variants.TsTv.count:md5,c5b7a8eda2526d899098439ae4c06a49",
                 "sample4_vs_sample3.strelka.somatic_indels.FILTER.summary:md5,3441628cd6550ed459ca1c3db989ceea",
                 "sample4_vs_sample3.strelka.somatic_indels.TsTv.count:md5,8dcfdbcaac118df1d5ad407dd2af699f",
                 "sample4_vs_sample3.strelka.somatic_snvs.FILTER.summary:md5,4fc17fa5625b4d1dcc5d791b1eb22d85",
                 "sample4_vs_sample3.strelka.somatic_snvs.TsTv.count:md5,fc7af1f534890c4ad3025588b3af62ae",
+                "sample4_vs_sample3.mutect2.filtered.vcf.gz.filteringStats.tsv:md5,55f228e5520c8b9fbac017d3a3a6c5fd",
                 "sample4_vs_sample3.mutect2.vcf.gz.stats:md5,bd657dd9abf6e2354224bb0d20ba181e"
             ],
             "No BAM files",
@@ -333,17 +357,17 @@
                 "sample3.bcftools.vcf.gz:md5,c55cf36bc05b6a7b4a98bb3ba925fc0a",
                 "sample3.consensus.vcf.gz:md5,eb2d34b0469dce34bb82b6f1c228ede5",
                 "0001.vcf.gz:md5,87e67c661c05d0355873776659ce7f64",
-                "sample4_vs_sample3.consensus.vcf.gz:md5,32fd4315aa4012d8c066927ab0313a22",
-                "0001.vcf.gz:md5,e5e12b0d83fdea7e2013b63241eb456a",
+                "0001.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "sample3.bcftools.bcftools_filtered.vcf.gz:md5,c55cf36bc05b6a7b4a98bb3ba925fc0a",
                 "sample3.strelka.variants.bcftools_filtered.vcf.gz:md5,bdd5d76d3f2cc6a873ba829b91155562",
-                "sample4_vs_sample3.mutect2.bcftools_filtered.vcf.gz:md5,6714999f8c31fa73d82272d99b34a3a1",
+                "sample4_vs_sample3.mutect2.filtered.bcftools_filtered.vcf.gz:md5,1238e185e0d25d83b77511616739237e",
                 "sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.vcf.gz:md5,a7861b539e2cfd4429a02757bc9845e9",
                 "sample4_vs_sample3.strelka.somatic_snvs.bcftools_filtered.vcf.gz:md5,973d0ca572b2c94e18279a3c7694d934",
+                "sample4_vs_sample3.mutect2.filtered.vcf.gz:md5,177971f090e5dd9c19ac4f7a1fa34847",
                 "sample4_vs_sample3.mutect2.vcf.gz:md5,f2c46d0dae1b1a59180c0b9e595993d2",
-                "sample3.bcftools.bcftools_filtered.norm.sorted.vcf.gz:md5,ff4832fed7bffc1b53254f635ddb8a95",
+                "sample3.bcftools.bcftools_filtered.norm.sorted.vcf.gz:md5,611a523c501d43f1810f4191267693fb",
                 "sample3.strelka.variants.bcftools_filtered.norm.sorted.vcf.gz:md5,e3f3390321c8693afd777202e15e9b5e",
-                "sample4_vs_sample3.mutect2.bcftools_filtered.norm.sorted.vcf.gz:md5,8826a34d4c7a004750b8a56fee56dcbb",
+                "sample4_vs_sample3.mutect2.filtered.bcftools_filtered.norm.sorted.vcf.gz:md5,b6f9391f9bce452e26dc29227f9ddb8d",
                 "sample4_vs_sample3.strelka.somatic_indels.bcftools_filtered.norm.sorted.vcf.gz:md5,e60a2a65edfea45253619ccd5c6054f0",
                 "sample4_vs_sample3.strelka.somatic_snvs.bcftools_filtered.norm.sorted.vcf.gz:md5,4aaf8e3ac50147ec1164421c3702adb9",
                 "sample3.strelka.genome.vcf.gz:md5,22cd13eb3ab8e94c58d1dc311b81a793",
@@ -352,31 +376,35 @@
                 "sample4_vs_sample3.strelka.somatic_snvs.vcf.gz:md5,17d4e21e50940b4e75cca144af09ce66"
             ],
             [
-                "WARN: If Mutect2 is specified without a germline resource, no filtering will be done.",
+                "WARN: If Mutect2 is specified without a germline resource or a contamination resource, calls are filtered without contamination estimation.",
+                "WARN: If Mutect2 is specified without a germline resource, calling runs without the germline prior.",
                 "WARN: No Panel-of-normal was specified for Mutect2."
             ]
         ],
+        "timestamp": "2026-11-06T15:20:39.497088547",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-02-06T14:58:25.361891009"
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
     },
     "-profile test --snv_consensus_calling --normalize_vcfs --tools lofreq,mpileup,mutect2 (tumor-only)": {
         "content": [
-            36,
+            38,
             {
                 "ADD_INFO_TO_VCF": {
                     "gawk": "5.3.0"
                 },
                 "BCFTOOLS_ISEC": {
-                    "bcftools": 1.22
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "BEDTOOLS_SORT": {
+                    "bedtools": "2.31.1"
                 },
                 "CONSENSUS_FROM_SITES": {
                     "gawk": "mawk 1.3.4 20240123",
@@ -385,47 +413,61 @@
                 "CREATE_INTERVALS_BED": {
                     "gawk": "5.3.0"
                 },
+                "FILTERMUTECTCALLS": {
+                    "gatk4": "4.7.0.0"
+                },
                 "GATK4_CREATESEQUENCEDICTIONARY": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "LEARNREADORIENTATIONMODEL": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "LOFREQ": {
                     "lofreq": "2.1.5"
                 },
                 "MOSDEPTH": {
-                    "mosdepth": "0.3.10"
+                    "gzip": "1.14",
+                    "mosdepth": "0.3.14"
                 },
                 "MUTECT2": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.21
+                    "samtools": "1.24"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_COMBINED": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_SPLIT": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_EXT_VCF": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "VCFS_NORM": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "VCFS_NORM_SORT": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "VCFTOOLS_SUMMARY": {
+                    "vcftools": "0.1.17"
                 },
                 "VCFTOOLS_TSTV_COUNT": {
-                    "vcftools": "0.1.16"
+                    "vcftools": "0.1.17"
+                },
+                "VCFTOOLS_TSTV_QUAL": {
+                    "vcftools": "0.1.17"
                 }
             },
             [
                 "csv",
                 "csv/variantcalled.csv",
                 "multiqc",
+                "multiqc/index.json",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.txt",
                 "multiqc/multiqc_data/bcftools_stats_indel-lengths.txt",
@@ -451,6 +493,7 @@
                 "multiqc/multiqc_data/multiqc_sources.txt",
                 "multiqc/multiqc_data/samtools-stats-dp.txt",
                 "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_data/samtools_insert_size.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_count.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_qual.txt",
                 "multiqc/multiqc_plots",
@@ -470,6 +513,7 @@
                 "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_insert_size.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_count.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_qual.pdf",
                 "multiqc/multiqc_plots/png",
@@ -488,6 +532,7 @@
                 "multiqc/multiqc_plots/png/samtools-stats-dp.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/png/samtools_insert_size.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_count.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_qual.png",
                 "multiqc/multiqc_plots/svg",
@@ -506,6 +551,7 @@
                 "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/samtools_insert_size.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_count.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_qual.svg",
                 "multiqc/multiqc_report.html",
@@ -523,7 +569,7 @@
                 "reports/bcftools/lofreq/sample2/sample2.lofreq.bcftools_stats.txt",
                 "reports/bcftools/mutect2",
                 "reports/bcftools/mutect2/sample2",
-                "reports/bcftools/mutect2/sample2/sample2.mutect2.bcftools_stats.txt",
+                "reports/bcftools/mutect2/sample2/sample2.mutect2.filtered.bcftools_stats.txt",
                 "reports/mosdepth",
                 "reports/mosdepth/sample2",
                 "reports/mosdepth/sample2/sample2.recal.mosdepth.global.dist.txt",
@@ -548,9 +594,9 @@
                 "reports/vcftools/lofreq/sample2/sample2.lofreq.TsTv.qual",
                 "reports/vcftools/mutect2",
                 "reports/vcftools/mutect2/sample2",
-                "reports/vcftools/mutect2/sample2/sample2.mutect2.FILTER.summary",
-                "reports/vcftools/mutect2/sample2/sample2.mutect2.TsTv.count",
-                "reports/vcftools/mutect2/sample2/sample2.mutect2.TsTv.qual",
+                "reports/vcftools/mutect2/sample2/sample2.mutect2.filtered.FILTER.summary",
+                "reports/vcftools/mutect2/sample2/sample2.mutect2.filtered.TsTv.count",
+                "reports/vcftools/mutect2/sample2/sample2.mutect2.filtered.TsTv.qual",
                 "variant_calling",
                 "variant_calling/bcftools",
                 "variant_calling/bcftools/sample2",
@@ -576,6 +622,9 @@
                 "variant_calling/mutect2",
                 "variant_calling/mutect2/sample2",
                 "variant_calling/mutect2/sample2/sample2.mutect2.artifactprior.tar.gz",
+                "variant_calling/mutect2/sample2/sample2.mutect2.filtered.vcf.gz",
+                "variant_calling/mutect2/sample2/sample2.mutect2.filtered.vcf.gz.filteringStats.tsv",
+                "variant_calling/mutect2/sample2/sample2.mutect2.filtered.vcf.gz.tbi",
                 "variant_calling/mutect2/sample2/sample2.mutect2.vcf.gz",
                 "variant_calling/mutect2/sample2/sample2.mutect2.vcf.gz.stats",
                 "variant_calling/mutect2/sample2/sample2.mutect2.vcf.gz.tbi",
@@ -585,31 +634,33 @@
                 "variant_calling/normalized/sample2/sample2.bcftools.norm.sorted.vcf.gz.tbi",
                 "variant_calling/normalized/sample2/sample2.lofreq.norm.sorted.vcf.gz",
                 "variant_calling/normalized/sample2/sample2.lofreq.norm.sorted.vcf.gz.tbi",
-                "variant_calling/normalized/sample2/sample2.mutect2.norm.sorted.vcf.gz",
-                "variant_calling/normalized/sample2/sample2.mutect2.norm.sorted.vcf.gz.tbi"
+                "variant_calling/normalized/sample2/sample2.mutect2.filtered.norm.sorted.vcf.gz",
+                "variant_calling/normalized/sample2/sample2.mutect2.filtered.norm.sorted.vcf.gz.tbi"
             ],
             [
                 "mosdepth-coverage-per-contig-single.txt:md5,1f24f2f40467234c410a8bda544a8aae",
                 "mosdepth-cumcoverage-dist-id.txt:md5,1036ea76acae803f591fd99838a8eded",
                 "mosdepth_perchrom.txt:md5,1f24f2f40467234c410a8bda544a8aae",
                 "multiqc_citations.txt:md5,d40980f61eb64026d58102841b7f3860",
-                "samtools-stats-dp.txt:md5,6618ece77181051a58275f504f67ea5b",
+                "samtools-stats-dp.txt:md5,42facbec7ea07232de8dc0369f0da065",
                 "samtools_alignment_plot.txt:md5,6136e5e1d072f166f280fb79424c392f",
-                "sample2.bcftools.bcftools_stats.txt:md5,3299f97352e32c873c95e43922c79147",
-                "sample2.lofreq.bcftools_stats.txt:md5,a8a850fdd11644fa4b770971dfe37194",
-                "sample2.mutect2.bcftools_stats.txt:md5,846b97f3763c5316f2b7e76962d80be9",
+                "samtools_insert_size.txt:md5,5cb5779e1a7baf077b529af8c427147c",
+                "sample2.bcftools.bcftools_stats.txt:md5,47ce340432efdbb38a86d8b7c3d0c2d4",
+                "sample2.lofreq.bcftools_stats.txt:md5,064a0729f34ff2b74a1ea619cc47ecb6",
+                "sample2.mutect2.filtered.bcftools_stats.txt:md5,8d5831d1a044610e4502f7adcebd2638",
                 "sample2.recal.mosdepth.global.dist.txt:md5,f2dcd00a64947c49e8e4b93c2f4fbf27",
                 "sample2.recal.mosdepth.region.dist.txt:md5,39005ffaac22871ffaaf19656fe69c5b",
                 "sample2.recal.mosdepth.summary.txt:md5,68d4b98f17361fddf73052ead34fa370",
                 "sample2.recal.per-base.bed.gz:md5,39a1bc436aa8546c26faedbe94cb676c",
-                "sample2.recal.per-base.bed.gz.csi:md5,cfb07b0ba46e8468b4342edb243536f3",
+                "sample2.recal.per-base.bed.gz.csi:md5,8964f1acc52b73fe72deffcd39e98d78",
                 "sample2.recal.regions.bed.gz:md5,b7561bc56a955f7db0f11e67e2ec0386",
-                "sample2.recal.regions.bed.gz.csi:md5,393c2749068304d8545b501b9d4658e4",
+                "sample2.recal.regions.bed.gz.csi:md5,2c9ca91a9535113038c59b6e408e0818",
                 "sample2.bcftools.FILTER.summary:md5,8766995f3e4119ef30dfdaa9fb3752ce",
                 "sample2.bcftools.TsTv.count:md5,01df95fcb4df593f7e1b214d90ebdb59",
                 "sample2.lofreq.FILTER.summary:md5,8dd8a0c91d5c4a260b462e04f615e502",
-                "sample2.mutect2.FILTER.summary:md5,5ca4eee02bc653debd0b37883cdf13c3",
-                "sample2.mutect2.TsTv.count:md5,09032284e4ad37fd933302235f857f7d",
+                "sample2.mutect2.filtered.FILTER.summary:md5,37789b5361405528e386edad2db9a258",
+                "sample2.mutect2.filtered.TsTv.count:md5,09032284e4ad37fd933302235f857f7d",
+                "sample2.mutect2.filtered.vcf.gz.filteringStats.tsv:md5,b76606f5297928c319347f0dfc308cac",
                 "sample2.mutect2.vcf.gz.stats:md5,38e93a2641469e6401a1e5727d9ab0d2"
             ],
             "No BAM files",
@@ -630,11 +681,15 @@
                 ],
                 [
                     "0002.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=55, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=56, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "sample2.lofreq.vcf.gz",
                     "VcfFile [chromosomes=[chr21], sampleCount=0, variantCount=69, phased=true, phasedAutodetect=true]"
+                ],
+                [
+                    "sample2.mutect2.filtered.vcf.gz",
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=1261, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "sample2.mutect2.vcf.gz",
@@ -642,49 +697,53 @@
                 ],
                 [
                     "sample2.bcftools.norm.sorted.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=132, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=133, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "sample2.lofreq.norm.sorted.vcf.gz",
                     "VcfFile [chromosomes=[chr21], sampleCount=0, variantCount=69, phased=true, phasedAutodetect=true]"
                 ],
                 [
-                    "sample2.mutect2.norm.sorted.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=1261, phased=false, phasedAutodetect=false]"
+                    "sample2.mutect2.filtered.norm.sorted.vcf.gz",
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=1262, phased=false, phasedAutodetect=false]"
                 ]
             ],
             [
-                "WARN: If Mutect2 is specified without a germline resource, no filtering will be done.",
+                "WARN: If Mutect2 is specified without a germline resource or a contamination resource, calls are filtered without contamination estimation.",
+                "WARN: If Mutect2 is specified without a germline resource, calling runs without the germline prior.",
                 "WARN: No Panel-of-normal was specified for Mutect2."
             ]
         ],
+        "timestamp": "2026-11-06T15:25:08.971780796",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-02-06T15:02:50.699837449"
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
     },
     "-profile test --snv_consensus_calling --normalize_vcfs --tools mpileup,mutect2,strelka (germline + somatic)": {
         "content": [
-            63,
+            64,
             {
                 "ADD_INFO_TO_VCF": {
                     "gawk": "5.3.0"
                 },
                 "BCFTOOLS_CONCAT": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_ISEC": {
-                    "bcftools": 1.22
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "BEDTOOLS_SORT": {
+                    "bedtools": "2.31.1"
                 },
                 "CALCULATECONTAMINATION": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "CONSENSUS_FROM_SITES": {
                     "gawk": "mawk 1.3.4 20240123",
@@ -694,28 +753,29 @@
                     "gawk": "5.3.0"
                 },
                 "FILTERMUTECTCALLS": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "GATK4_CREATESEQUENCEDICTIONARY": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "GETPILEUPSUMMARIES_NORMAL": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "GETPILEUPSUMMARIES_TUMOR": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "LEARNREADORIENTATIONMODEL": {
-                    "gatk4": "4.6.1.0"
+                    "gatk4": "4.7.0.0"
                 },
                 "MOSDEPTH": {
-                    "mosdepth": "0.3.10"
+                    "gzip": "1.14",
+                    "mosdepth": "0.3.14"
                 },
-                "MUTECT2_PAIRED": {
-                    "gatk4": "4.6.1.0"
+                "MUTECT2": {
+                    "gatk4": "4.7.0.0"
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.21
+                    "samtools": "1.24"
                 },
                 "STRELKA_SINGLE": {
                     "strelka": "2.9.10"
@@ -724,28 +784,38 @@
                     "strelka": "2.9.10"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_COMBINED": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_BGZIPTABIX_INTERVAL_SPLIT": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "TABIX_EXT_VCF": {
-                    "tabix": 1.21
+                    "htslib": "1.24",
+                    "xz": "5.8.3"
                 },
                 "VCFS_NORM": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
                 },
                 "VCFS_NORM_SORT": {
-                    "bcftools": 1.21
+                    "bcftools": "1.23.1"
+                },
+                "VCFTOOLS_SUMMARY": {
+                    "vcftools": "0.1.17"
                 },
                 "VCFTOOLS_TSTV_COUNT": {
-                    "vcftools": "0.1.16"
+                    "vcftools": "0.1.17"
+                },
+                "VCFTOOLS_TSTV_QUAL": {
+                    "vcftools": "0.1.17"
                 }
             },
             [
                 "csv",
                 "csv/variantcalled.csv",
                 "multiqc",
+                "multiqc/index.json",
                 "multiqc/multiqc_data",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.txt",
                 "multiqc/multiqc_data/bcftools_stats_indel-lengths.txt",
@@ -771,6 +841,7 @@
                 "multiqc/multiqc_data/multiqc_sources.txt",
                 "multiqc/multiqc_data/samtools-stats-dp.txt",
                 "multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "multiqc/multiqc_data/samtools_insert_size.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_count.txt",
                 "multiqc/multiqc_data/vcftools_tstv_by_qual.txt",
                 "multiqc/multiqc_plots",
@@ -790,6 +861,7 @@
                 "multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/samtools_insert_size.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_count.pdf",
                 "multiqc/multiqc_plots/pdf/vcftools_tstv_by_qual.pdf",
                 "multiqc/multiqc_plots/png",
@@ -808,6 +880,7 @@
                 "multiqc/multiqc_plots/png/samtools-stats-dp.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
                 "multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "multiqc/multiqc_plots/png/samtools_insert_size.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_count.png",
                 "multiqc/multiqc_plots/png/vcftools_tstv_by_qual.png",
                 "multiqc/multiqc_plots/svg",
@@ -826,6 +899,7 @@
                 "multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
                 "multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/samtools_insert_size.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_count.svg",
                 "multiqc/multiqc_plots/svg/vcftools_tstv_by_qual.svg",
                 "multiqc/multiqc_report.html",
@@ -963,27 +1037,28 @@
                 "mosdepth-cumcoverage-dist-id.txt:md5,cb7468f51b8be1230fb3ac5b130be31f",
                 "mosdepth_perchrom.txt:md5,4ee05f71086179b42a01cd2fb450346f",
                 "multiqc_citations.txt:md5,d40980f61eb64026d58102841b7f3860",
-                "samtools-stats-dp.txt:md5,e0a8d8867064083908a8ca1ea782d7ac",
+                "samtools-stats-dp.txt:md5,bf6d30315fd7608b97b2a4eb1dc71fdc",
                 "samtools_alignment_plot.txt:md5,f4b1a7cef760291172144a8614b4a1cd",
-                "sample3.bcftools.bcftools_stats.txt:md5,bd86ded3843a217d429b34edd22a9a4e",
-                "sample4_vs_sample3.mutect2.filtered.bcftools_stats.txt:md5,91e802a68f9d8da14bb3dcf784f0810d",
-                "sample3.strelka.variants.bcftools_stats.txt:md5,6d4d032ba146941cb226765aaed9d67f",
-                "sample4_vs_sample3.strelka.somatic_indels.bcftools_stats.txt:md5,62c6123f6494c3cdbd42dc7230e757b3",
-                "sample4_vs_sample3.strelka.somatic_snvs.bcftools_stats.txt:md5,8404ea88658fbc41d447ba20bf46dd0a",
+                "samtools_insert_size.txt:md5,8fa108dcbe0da42e9425dd125fe22905",
+                "sample3.bcftools.bcftools_stats.txt:md5,bb4018e2ec62ab957867c4f55ce626b8",
+                "sample4_vs_sample3.mutect2.filtered.bcftools_stats.txt:md5,ef2f52e9bd9793547bb43a3828f8304c",
+                "sample3.strelka.variants.bcftools_stats.txt:md5,2c40e667f6ee75761fe6c3b33dda0679",
+                "sample4_vs_sample3.strelka.somatic_indels.bcftools_stats.txt:md5,0092bfd1833160732c4e3180a2a8d54d",
+                "sample4_vs_sample3.strelka.somatic_snvs.bcftools_stats.txt:md5,91f318ab5e6b017554f8f72866c6a5bd",
                 "sample3.recal.mosdepth.global.dist.txt:md5,69e29702ef01fd8f6c7a5468fc35a16a",
                 "sample3.recal.mosdepth.region.dist.txt:md5,6ec49cd7d510c2eb3d9d90fdb79b783a",
                 "sample3.recal.mosdepth.summary.txt:md5,103098d0bf76ed82d2b87d5f242b099a",
                 "sample3.recal.per-base.bed.gz:md5,297f96648928d0ca5184223fb9941e7c",
-                "sample3.recal.per-base.bed.gz.csi:md5,c67dcd711b096eb42f43784d5eadbc0d",
+                "sample3.recal.per-base.bed.gz.csi:md5,68451158beb41ef7fcd07821fe3a52b4",
                 "sample3.recal.regions.bed.gz:md5,314ce8d7273eff353072108aa77c327c",
-                "sample3.recal.regions.bed.gz.csi:md5,9cb0ad7039a3b703d16ca7d5b835c0ee",
+                "sample3.recal.regions.bed.gz.csi:md5,2c9ca91a9535113038c59b6e408e0818",
                 "sample4.recal.mosdepth.global.dist.txt:md5,f2dcd00a64947c49e8e4b93c2f4fbf27",
                 "sample4.recal.mosdepth.region.dist.txt:md5,39005ffaac22871ffaaf19656fe69c5b",
                 "sample4.recal.mosdepth.summary.txt:md5,68d4b98f17361fddf73052ead34fa370",
                 "sample4.recal.per-base.bed.gz:md5,39a1bc436aa8546c26faedbe94cb676c",
-                "sample4.recal.per-base.bed.gz.csi:md5,cfb07b0ba46e8468b4342edb243536f3",
+                "sample4.recal.per-base.bed.gz.csi:md5,8964f1acc52b73fe72deffcd39e98d78",
                 "sample4.recal.regions.bed.gz:md5,b7561bc56a955f7db0f11e67e2ec0386",
-                "sample4.recal.regions.bed.gz.csi:md5,393c2749068304d8545b501b9d4658e4",
+                "sample4.recal.regions.bed.gz.csi:md5,2c9ca91a9535113038c59b6e408e0818",
                 "sample3.bcftools.FILTER.summary:md5,9b62595b026decf12e9198d531e4307a",
                 "sample3.bcftools.TsTv.count:md5,6c937125d7bac4c491bea50f18cba43a",
                 "sample4_vs_sample3.mutect2.filtered.FILTER.summary:md5,b25d4d2a64f9590d0ffb119fd3adb06e",
@@ -1011,15 +1086,16 @@
                 ],
                 [
                     "sample3.consensus.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=0, variantCount=70, phased=true, phasedAutodetect=true]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=0, variantCount=71, phased=true, phasedAutodetect=true]"
                 ],
                 [
                     "0001.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=70, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=71, phased=false, phasedAutodetect=false]"
                 ],
-                [   "sample4_vs_sample3.consensus.vcf.gz",                      
+                [
+                    "sample4_vs_sample3.consensus.vcf.gz",
                     "VcfFile [chromosomes=[chr21], sampleCount=0, variantCount=10, phased=true, phasedAutodetect=true]"
-                ],       
+                ],
                 [
                     "0001.vcf.gz",
                     "VcfFile [chromosomes=[chr21], sampleCount=2, variantCount=10, phased=true, phasedAutodetect=true]"
@@ -1034,11 +1110,11 @@
                 ],
                 [
                     "sample3.bcftools.norm.sorted.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=123, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=124, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "sample3.strelka.variants.norm.sorted.vcf.gz",
-                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=52656, phased=false, phasedAutodetect=false]"
+                    "VcfFile [chromosomes=[chr21], sampleCount=1, variantCount=53245, phased=false, phasedAutodetect=false]"
                 ],
                 [
                     "sample4_vs_sample3.mutect2.filtered.norm.sorted.vcf.gz",
@@ -1073,10 +1149,10 @@
                 "WARN: No Panel-of-normal was specified for Mutect2."
             ]
         ],
+        "timestamp": "2026-11-02T10:50:46.511507595",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.3"
-        },
-        "timestamp": "2026-02-06T14:53:33.998324217"
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
     }
 }

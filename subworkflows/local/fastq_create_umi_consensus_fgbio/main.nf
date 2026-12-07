@@ -11,6 +11,7 @@ include { FGBIO_FASTQTOBAM                  as FASTQTOBAM       } from '../../..
 include { FGBIO_GROUPREADSBYUMI             as GROUPREADSBYUMI  } from '../../../modules/local/fgbio/groupreadsbyumi/main'
 include { FASTQ_ALIGN                       as ALIGN_UMI        } from '../fastq_align/main'
 include { SAMTOOLS_MERGE                    as MERGE_CONSENSUS  } from '../../../modules/nf-core/samtools/merge/main'
+include { SAMTOOLS_FIXMATE                                      } from '../../../modules/nf-core/samtools/fixmate/main'
 include { SAMTOOLS_BAM2FQ                   as BAM2FASTQ        } from '../../../modules/nf-core/samtools/bam2fq/main.nf'
 include { FASTP as FASTP_UMI                                    } from '../../../modules/local/fastp/main'
 include { CUTADAPT as CUTADAPT_UMI                              } from '../../../modules/local/cutadapt/main'
@@ -24,9 +25,9 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
     groupreadsbyumi_strategy  // string:  [mandatory] grouping strategy - default: "Adjacency"
     adapter_fasta_r1          // channel: [optional] collected file path for r1 adapter sequences 
     adapter_fasta_r2          // channel: [optional] collected file path for r2 adapter sequences
+    aligner                   // string:  [mandatory] aligner used to map the reads, e.g. "bwa-mem2"
 
     main:
-    ch_versions = Channel.empty()
 
     // params.umi_read_structure is passed out as ext.args
     // FASTQ reads are converted into a tagged unmapped BAM file (uBAM)
@@ -85,14 +86,26 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
     sort = false
     ALIGN_UMI(reads_for_alignment, map_index, sort, fasta, fai)
 
-    bams_to_merge = ALIGN_UMI.out.bam
+    // fixmate adds MQ tag which is required by fgbio GroupReadsByUmi
+    // and is not emitted by bwa-mem2
+    bams_to_fixmate = ALIGN_UMI.out.bam
+        .branch { meta, bam ->
+            fixmate:      aligner == 'bwa-mem2'
+            skip_fixmate: true
+        }
+
+    SAMTOOLS_FIXMATE(bams_to_fixmate.fixmate, [[], [], []])
+
+    bams_to_merge = SAMTOOLS_FIXMATE.out.bam.mix(bams_to_fixmate.skip_fixmate)
     // id currently includes the lane, so swap to just id=sample and groupKey to avoid blocking
-        .map {meta, bam ->
-            tuple( groupKey(meta + [id:meta.sample], meta.num_lanes), bam)
+    // Remove lane-specific fields (id, sample_lane_id) so groupTuple can match lanes from the same sample
+        .map { meta, bam ->
+            def clean_meta = meta - meta.subMap('id', 'sample_lane_id') + [id: meta.sample]
+            tuple( groupKey(clean_meta, meta.num_lanes), bam)
             }
         .groupTuple()
         // undo the groupKey, else the meta map is not a normal map.
-        .map{meta, bam -> tuple(meta.target, bam)}
+        .map { meta, bam -> tuple(meta.target, bam) }
         .branch { meta, bam ->
             single: meta.num_lanes <= 1
             return [meta, bam[0]]
@@ -100,7 +113,7 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
         }
 
     // Merge across runs/lanes for the same sample
-    MERGE_CONSENSUS(bams_to_merge.multiple, [[], []], [[], []])
+    MERGE_CONSENSUS(bams_to_merge.multiple.map { meta, bams -> [ meta, bams, [] ] }, [[], [], [], []], '')
 
     bams_all = MERGE_CONSENSUS.out.bam.mix(bams_to_merge.single)
 
@@ -115,17 +128,9 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
     call_min_baseq = 10
     CALLUMICONSENSUS(GROUPREADSBYUMI.out.bam, call_min_reads, call_min_baseq)
 
-    ch_versions = ch_versions.mix(BAM2FASTQ.out.versions)
-    ch_versions = ch_versions.mix(ALIGN_UMI.out.versions)
-    ch_versions = ch_versions.mix(CALLUMICONSENSUS.out.versions)
-    ch_versions = ch_versions.mix(FASTQTOBAM.out.versions)
-    ch_versions = ch_versions.mix(GROUPREADSBYUMI.out.versions)
-    ch_versions = ch_versions.mix(MERGE_CONSENSUS.out.versions)
-
     emit:
     umibam         = FASTQTOBAM.out.bam             // channel: [ val(meta), [ bam ] ]
     groupbam       = GROUPREADSBYUMI.out.bam        // channel: [ val(meta), [ bam ] ]
     consensusbam   = CALLUMICONSENSUS.out.bam       // channel: [ val(meta), [ bam ] ]
-    versions       = ch_versions                    // channel: [ versions.yml ]
     umigrouphist   = GROUPREADSBYUMI.out.histogram  // channel: [ val(meta), [ histogram ]  ]
 }

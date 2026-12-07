@@ -20,11 +20,14 @@ workflow BAM_VARIANT_CALLING_CNVKIT {
     cnvkit_plot_targets
 
     main:
-    versions = Channel.empty()
     generate_pon = false
 
-    // vcf file now included from input list and tuble element in module @asmith
-    CNVKIT_BATCH(cram, fasta, fasta_fai, targets, reference, generate_pon)
+    // tumor/normal index slots are unused (CNVKIT_BATCH indexes CRAMs internally)
+    cram_input = cram.map { meta, tumor, normal -> [meta, tumor, [], normal, []] }
+
+    fasta_input = fasta.combine(fasta_fai).map { meta, fasta_, _meta_fai, fasta_fai_ -> [meta, fasta_, fasta_fai_] }
+
+    CNVKIT_BATCH(cram_input, fasta_input, targets, reference, generate_pon)
 
     // right now option to use input VCF to improve the calling of B alleles under specific module and using mutect outputs from tumor only workflow only  @asmith
     // based on SNV frequencies from the VCF file
@@ -51,12 +54,7 @@ workflow BAM_VARIANT_CALLING_CNVKIT {
     ch_genemetrics = CNVKIT_BATCH.out.cnr.join(CNVKIT_BATCH.out.cns).map{ meta, cnr, cns -> [meta, cnr, cns[2]]}
     CNVKIT_GENEMETRICS(ch_genemetrics)
 
-    versions = versions.mix(CNVKIT_BATCH.out.versions)
-    versions = versions.mix(CNVKIT_GENEMETRICS.out.versions)
-    versions = versions.mix(CNVKIT_EXPORT.out.versions)
-
     emit:
-    cnv_calls               = cnv_calls_out                   // channel: [ meta, cns ]
-    cnv_calls_export        = CNVKIT_EXPORT.out.output         // channel: [ meta, export_format ]
-    versions                                                   // channel: [ versions.yml ]
+    cnv_calls_raw    = CNVKIT_CALL.out.cns      // channel: [ meta, cns ]
+    cnv_calls_export = CNVKIT_EXPORT.out.output // channel: [ meta, export_format ]
 }
