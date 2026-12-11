@@ -97,7 +97,7 @@
                     },
                     "cnvkit/batch": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "af1112a9d19f7edc1ff4c98905b6426d68899ed2",
                         "installed_by": ["modules"]
                     },
                     "cnvkit/call": {
@@ -183,7 +183,7 @@
                     },
                     "fastp": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "697192edd1bd7a330a5edbc4eb2f0f69ecfbb6ce",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {
