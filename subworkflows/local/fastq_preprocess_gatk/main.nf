@@ -198,13 +198,11 @@ workflow FASTQ_PREPROCESS_GATK {
             FASTQ_REALIGN_UMI(reads_for_alignment, index_alignment, sort_bam, fasta, fasta_fai, dict)
             fastq_align_bam = FASTQ_REALIGN_UMI.out.bam
             fastq_align_bai = FASTQ_REALIGN_UMI.out.bai
-            fastq_align_versions = FASTQ_REALIGN_UMI.out.versions
         } else {
 
             FASTQ_ALIGN(reads_for_alignment, index_alignment, sort_bam, fasta, fasta_fai)
             fastq_align_bam = FASTQ_ALIGN.out.bam
             fastq_align_bai = FASTQ_ALIGN.out.bai
-            fastq_align_versions = FASTQ_ALIGN.out.versions
         }
 
         aligned_bam = channel.empty()
@@ -312,7 +310,6 @@ workflow FASTQ_PREPROCESS_GATK {
             sample_reports = CRAM_QC_NO_MD.out.reports
 
             // Gather used softwares versions
-            versions = versions.mix(CRAM_QC_NO_MD.out.versions)
         } else if (params.use_gatk_spark && params.use_gatk_spark.contains('markduplicates')) {
             BAM_MARKDUPLICATES_SPARK(
                 cram_for_markduplicates,

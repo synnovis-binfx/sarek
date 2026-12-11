@@ -105,8 +105,6 @@ workflow POST_VARIANTCALLING {
         // 1. Filter by PASS and custom fields
         // 2. Normalize
         // 3. Aggregate variants (Union, intersection, or n-1)
-        variant_caller = small_variant_vcfs.collect { "${it[0].variantcaller}" }
-        vc = variant_caller.flatten()
         if(filter_vcfs) {
 
             FILTER_VCFS(small_variant_vcf_tbi, [], [], [])
@@ -114,6 +112,7 @@ workflow POST_VARIANTCALLING {
             small_variant_vcf_tbi = FILTER_VCFS.out.vcf.join(FILTER_VCFS.out.index, failOnDuplicate: true, failOnMismatch: true)
             small_variant_publish_dir = 'filtered'
         }
+
         if (normalize_vcfs) {
 
             NORMALIZE_VCFS(small_variant_vcf_tbi.map { meta, vcf, _tbi -> [meta, vcf] }, fasta)

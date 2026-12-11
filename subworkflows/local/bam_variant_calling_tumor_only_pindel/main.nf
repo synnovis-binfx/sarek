@@ -26,10 +26,8 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL {
     //vcf = Channel.empty().mix(MERGE_PINDEL.out.vcf).map{ meta, vcf -> [ meta - meta.submap + [ variantcaller:'pindel' ], vcf ] }
     //tbi = Channel.empty().mix(MERGE_PINDEL.out.tbi).map{ meta, tbi -> [ meta - meta.subMap + [ variantcaller:'pindel' ], tbi ] }
 
-    versions = versions.mix(PINDEL.out.versions)
-
-    emit:
-    //vcf
-    //tbi
-    versions
+    // emit:
+    // vcf
+    // tbi
+    
 }

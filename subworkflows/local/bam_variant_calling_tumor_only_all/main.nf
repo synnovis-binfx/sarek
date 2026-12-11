@@ -164,11 +164,10 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_ALL {
         tbi_mutect2 = BAM_VARIANT_CALLING_MUTECT2.out.tbi
     }
 
-    // need a bam.join(vcf) here first if vcf needed in cnvkit (vcf from from below: mutect only here) @asmith
+    // // need a bam.join(vcf) here first if vcf needed in cnvkit (vcf from from below: mutect only here) @asmith
     bamB = bam.map { meta_, bam_, _bai -> [meta_ - meta_.subMap(['data_type','num_intervals']), bam_ ] }
-    vcf_mutect2B = vcf_mutect2.map { meta_, vcf_ -> [meta_ - meta_.subMap('variantcaller'), vcf_ ] }
+    vcf_mutect2B = vcf_mutect2.map { meta_, vcf_ -> [meta_ - meta_.subMap('variantcaller','data_type'), vcf_ ] }
     bam_vcf_join = bamB.join(vcf_mutect2B).map { meta_, bam_, vcf_-> tuple(meta_ + [ variant_caller: 'mutect2' ], bam_, vcf_) }
-
 
     // CNVKIT
     if (tools && tools.split(',').contains('cnvkit')) {
@@ -232,7 +231,6 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_ALL {
         )
         //vcf_pindel = BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL.out.vcf
         //tbi_pindel = BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL.out.tbi
-        versions = versions.mix(BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL.out.versions)
     }
     
     //vardict
@@ -246,7 +244,6 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_ALL {
         )
         vcf_vardict = BAM_VARIANT_CALLING_TUMOR_ONLY_VARDICTJAVA.out.vcf
         tbi_vardict = BAM_VARIANT_CALLING_TUMOR_ONLY_VARDICTJAVA.out.tbi
-        versions = versions.mix(BAM_VARIANT_CALLING_TUMOR_ONLY_VARDICTJAVA.out.versions)
     }
 
     // MANTA

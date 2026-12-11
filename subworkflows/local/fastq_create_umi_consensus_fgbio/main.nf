@@ -56,8 +56,6 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
          //reports = reports.mix(FASTP_UMI.out.json.collect{ _meta, json -> json })
          //reports = reports.mix(FASTP_UMI.out.html.collect{ _meta, html -> html })
 
-
-         ch_versions = ch_versions.mix(FASTP_UMI.out.versions)
     }
 
     // Trimming prior to consensus calling with cutadapt @asmith
@@ -71,9 +69,6 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
          reads_for_alignment = CUTADAPT_UMI.out.reads
          //reports = reports.mix(CUTADAPT_UMI.out.json.collect{ _meta, json -> json })
          //reports = reports.mix(CUTADAPT_UMI.out.html.collect{ _meta, html -> html })
-
-
-         ch_versions = ch_versions.mix(CUTADAPT_UMI.out.versions)
 
 
     } else {

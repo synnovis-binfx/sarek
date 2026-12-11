@@ -55,7 +55,7 @@ include { VCF_ANNOTATE_ALL                                  } from '../subworkfl
 include { MULTIQC                                           } from '../modules/nf-core/multiqc'
 
 // JSON EXPORT FOR SQVD
-include { EXPORT_TO_JSON_SQVD                               } from '../../modules/local/json_export'
+include { EXPORT_TO_JSON_SQVD                               } from '../modules/local/json_export'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -134,8 +134,7 @@ workflow SAREK {
     vep_fasta
     vep_genome
     vep_species
-    snpsift_db                  // channel: [[databases], [tbis], [vardbs], [fields], [prefixes]]
-    versions
+    snpsift_db                  // channel: [[databases], [tbis], [vardbs], [fields], [prefixes]]s
     adapter_fasta_r1
     adapter_fasta_r2
     pindel_targets
@@ -211,6 +210,15 @@ workflow SAREK {
             FASTQC(input_fastq)
 
             reports = reports.mix(FASTQC.out.zip.collect { _meta, logs -> logs })
+
+            if (params.json_sqvd) {
+                ch_fastqc = FASTQC.out.zip
+                    .map { meta, files ->
+                        def new_meta = meta.subMap(meta.keySet() - ['data_type', 'num_lanes', 'size', 'read_group', 'sample_lane_id'])
+                        new_meta = new_meta + [id: meta.id.replaceAll(/-lane_\d+$/, '')] // Remove lane number from id to link meta
+                        [new_meta, files]
+                    }
+            }
         }
     }
     else {
@@ -270,6 +278,33 @@ workflow SAREK {
 
             // Gather QC reports
             reports = reports.mix(FASTQ_PREPROCESS_GATK.out.reports)
+
+            ch_metrics_json = Channel.empty()
+            if (params.json_sqvd) {
+                ch_samtools_stats = FASTQ_PREPROCESS_GATK.out.sample_reports
+                    .map { meta, files ->
+                        def new_meta = meta.subMap(meta.keySet() - ['data_type', 'n_fastq'])
+                        [new_meta, files]
+                    }
+                    .groupTuple()
+
+                ch_umigrouphist = FASTQ_PREPROCESS_GATK.out.umigrouphist
+                    .map { meta, histogram ->
+                        def new_meta = meta.subMap(meta.keySet() - ['data_type', 'num_lanes', 'size', 'read_group', 'sample_lane_id'])
+                        [new_meta, histogram]
+                    }
+
+                qc_inputs = ch_fastqc
+                    .mix(ch_samtools_stats,ch_umigrouphist)
+                    .groupTuple(size:3)
+                    .map { meta, files ->
+                        tuple(meta, *files)
+                    }
+
+                EXPORT_TO_JSON_SQVD(qc_inputs)
+                ch_metrics_json = EXPORT_TO_JSON_SQVD.out.json
+
+            }
         }
     }
 
@@ -358,6 +393,7 @@ workflow SAREK {
         // and remove patient ID field & null value for further processing [ meta1, [ cram1, crai1 ] ] [ meta2, [ cram2, crai2 ] ]
         cram_variant_calling_tumor_only = cram_variant_calling_tumor_filtered.transpose().map { record -> [record[1], record[2], record[3]] }
         bam_variant_calling_tumor_only = bam_variant_calling_tumor_filtered.transpose().map { record -> [record[1], record[2], record[3]] }
+        bam_variant_calling_tumor_only.view()
 
         if (params.only_paired_variant_calling) {
             // Normal only samples
@@ -639,59 +675,38 @@ workflow SAREK {
     def multiqc_custom_methods_description = params.multiqc_methods_description ? file(params.multiqc_methods_description, checkIfExists: true) : file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
     def methods_description = channel.value(methodsDescriptionText(multiqc_custom_methods_description))
 
-        MULTIQC(
-            ch_multiqc_files.collect(),
-            ch_multiqc_config.toList(),
-            ch_multiqc_custom_config.toList(),
-            ch_multiqc_logo.toList(),
-            [],
-            [],
-        )
-        multiqc_publish = MULTIQC.out.data.mix(MULTIQC.out.plots, MULTIQC.out.report)
-        multiqc_report = MULTIQC.out.report.toList()
-    }
-    ch_metrics_json = Channel.empty()
-    if (params.json_sqvd) {
+    ch_multiqc_files = ch_multiqc_files.mix(workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
+    ch_multiqc_files = ch_multiqc_files.mix(methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: true))
 
-        ch_fastqc = FASTQC.out.zip
-        .map { meta, files ->
-            def new_meta = meta.subMap(meta.keySet() - ['data_type', 'num_lanes', 'size', 'read_group', 'sample_lane_id'])
-            new_meta = new_meta + [id: meta.id.replaceAll(/-lane_\d+$/, '')] // Remove lane number from id to link meta
-            [new_meta, files]
-            }
-        
-        ch_samtools_stats = FASTQ_PREPROCESS_GATK.out.sample_reports
-            .map { meta, files ->
-                def new_meta = meta.subMap(meta.keySet() - ['data_type', 'n_fastq'])
-            [new_meta, files]
-            }
-            .groupTuple()
-    
-        ch_umigrouphist = FASTQ_PREPROCESS_GATK.out.umigrouphist
-            .map { meta, histogram ->
-                def new_meta = meta.subMap(meta.keySet() - ['data_type', 'num_lanes', 'size', 'read_group', 'sample_lane_id'])
-                [new_meta, histogram]
-            }
+    MULTIQC(
+        ch_multiqc_files.flatten().collect().map { files ->
+            [
+                [id: 'sarek'],
+                files,
+                params.multiqc_config
+                    ? file(params.multiqc_config, checkIfExists: true)
+                    : file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true),
+                params.multiqc_logo ? file(params.multiqc_logo, checkIfExists: true) : [],
+                [],
+                [],
+            ]
+        }.filter { !skip_tools.split(',').contains('multiqc') }
+    )
 
-
-        qc_inputs = ch_fastqc
-            .mix(ch_samtools_stats,ch_umigrouphist)
-            .groupTuple(size:3)
-            .map { meta, files ->
-                tuple(meta, *files)
-            }
-
-        EXPORT_TO_JSON_SQVD(qc_inputs)
-        ch_metrics_json = EXPORT_TO_JSON_SQVD.out.json
-
-    }
+    multiqc_report  = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
+    multiqc_publish = MULTIQC.out.data.mix(MULTIQC.out.plots, MULTIQC.out.report)
 
     emit:
         multiqc_report // channel: /path/to/multiqc_report.html
         multiqc_publish
-        versions // channel: [ path(versions.yml) ]
         metrics_json = ch_metrics_json
-        }
+    }
+
+
+ 
+
+
+        
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

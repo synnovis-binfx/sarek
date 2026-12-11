@@ -164,14 +164,6 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_MUTECT2 {
         .concat(tbi.map { meta, tbi_ -> [meta - meta.subMap('num_intervals') + [variantcaller: 'mutect2'], tbi_] })
         .unique { it[0] }
 
-    versions = versions.mix(MERGE_MUTECT2.out.versions)
-    versions = versions.mix(CALCULATECONTAMINATION.out.versions)
-    versions = versions.mix(FILTERMUTECTCALLS.out.versions)
-    versions = versions.mix(GETPILEUPSUMMARIES.out.versions)
-    versions = versions.mix(GATHERPILEUPSUMMARIES.out.versions)
-    versions = versions.mix(LEARNREADORIENTATIONMODEL.out.versions)
-    versions = versions.mix(MERGEMUTECTSTATS.out.versions)
-    versions = versions.mix(MUTECT2.out.versions)
 
     emit:
     vcf = vcf_mutect2   // channel: [ meta, vcf ] - filtered if germline_resource provided, otherwise unfiltered
@@ -186,5 +178,4 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_MUTECT2 {
     contamination_table = calculatecontamination_out_cont  // channel: [ meta, contamination ]
     segmentation_table  = calculatecontamination_out_seg   // channel: [ meta, segmentation ]
 
-    versions // channel: [ versions.yml ]
 }
