@@ -15,6 +15,24 @@ nextflow_pipeline {
             ]
         ],
         [
+            name: "-profile test --input tests/csv/3.0/fastq_umi.csv --umi_read_structure '+T 7M1S+T' --tools null --aligner bwa-mem2",
+            params: [
+                input: "${projectDir}/tests/csv/3.0/fastq_umi.csv",
+                tools: null,
+                umi_read_structure: '+T 7M1S+T',
+                aligner: 'bwa-mem2'
+            ]
+        ],
+        [
+            name: "-profile test --input tests/csv/3.0/fastq_umi_multi_lane.csv --umi_read_structure '+T 7M1S+T' --tools null --aligner bwa-mem2",
+            params: [
+                input: "${projectDir}/tests/csv/3.0/fastq_umi_multi_lane.csv",
+                tools: null,
+                umi_read_structure: '+T 7M1S+T',
+                aligner: 'bwa-mem2'
+            ]
+        ],
+        [
             name: "-profile test --input tests/csv/3.0/fastq_umi.csv --umi_read_structure '12+T S' --tools null",
             params: [
                 input: "${projectDir}/tests/csv/3.0/fastq_umi.csv",
@@ -23,7 +41,6 @@ nextflow_pipeline {
             ],
             failure: true,
             snapshot: 'stdout',
-            snapshot_ignore: 'Downloading plugin',
             snapshot_include: 'input UMI Read structure'
         ],
         [
@@ -36,7 +53,6 @@ nextflow_pipeline {
             ],
             failure: true,
             snapshot: 'stdout',
-            snapshot_ignore: 'Downloading plugin',
             snapshot_include: 'currently not compatible'
         ],
         [
@@ -49,7 +65,6 @@ nextflow_pipeline {
             ],
             failure: true,
             snapshot: 'stdout',
-            snapshot_ignore: 'Downloading plugin',
             snapshot_include: 'currently not compatible'
         ]
     ]

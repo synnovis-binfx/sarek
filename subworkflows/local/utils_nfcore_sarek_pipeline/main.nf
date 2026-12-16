@@ -12,7 +12,6 @@ include { samplesheetToList       } from 'plugin/nf-schema'
 include { paramsHelp              } from 'plugin/nf-schema'
 include { completionEmail         } from '../../nf-core/utils_nfcore_pipeline'
 include { completionSummary       } from '../../nf-core/utils_nfcore_pipeline'
-include { imNotification          } from '../../nf-core/utils_nfcore_pipeline'
 include { UTILS_NFCORE_PIPELINE   } from '../../nf-core/utils_nfcore_pipeline'
 include { UTILS_NEXTFLOW_PIPELINE } from '../../nf-core/utils_nextflow_pipeline'
 include { SAMPLESHEET_TO_CHANNEL  } from '../samplesheet_to_channel'
@@ -27,6 +26,7 @@ workflow PIPELINE_INITIALISATION {
     take:
     version // boolean: Display version and exit
     validate_params // boolean: Boolean whether to validate parameters against the schema at runtime
+    monochrome_logs // boolean: Do not use coloured log outputs
     nextflow_cli_args //   array: List of positional nextflow CLI args
     outdir //  string: The output directory where the results will be saved
     input //  string: Path to input samplesheet
@@ -36,8 +36,7 @@ workflow PIPELINE_INITIALISATION {
 
     main:
 
-    versions = channel.empty()
-
+    //
     // Print version and exit if required and dump pipeline parameters to JSON file
     UTILS_NEXTFLOW_PIPELINE(
         version,
@@ -48,7 +47,10 @@ workflow PIPELINE_INITIALISATION {
 
     // Validate parameters and generate parameter summary to stdout
     //
-    def before_text = """
+
+    def before_text = ""
+    def after_text = ""
+    before_text = """
 -\033[2m----------------------------------------------------\033[0m-
                                         \033[0;32m,--.\033[0;30m/\033[0;32m,-.\033[0m
 \033[0;34m        ___     __   __   __   ___     \033[0;32m/,-._.--~\'\033[0m
@@ -65,13 +67,17 @@ workflow PIPELINE_INITIALISATION {
 \033[0;35m  nf-core/sarek ${workflow.manifest.version}\033[0m
 -\033[2m----------------------------------------------------\033[0m-
 """
-    def after_text = """${workflow.manifest.doi ? "\n* The pipeline\n" : ""}${workflow.manifest.doi.tokenize(",").collect { doi -> "    https://doi.org/${doi.trim().replace('https://doi.org/','')}"}.join("\n")}${workflow.manifest.doi ? "\n" : ""}
+    after_text = """${workflow.manifest.doi ? "\n* The pipeline\n" : ""}${workflow.manifest.doi.tokenize(",").collect { doi -> "    https://doi.org/${doi.trim().replace('https://doi.org/', '')}" }.join("\n")}${workflow.manifest.doi ? "\n" : ""}
 * The nf-core framework
     https://doi.org/10.1038/s41587-020-0439-x
 
 * Software dependencies
     https://github.com/nf-core/sarek/blob/master/CITATIONS.md
 """
+    if (monochrome_logs) {
+        before_text = before_text.replaceAll(/\033\[[0-9;]*m/, '')
+    }
+
     command = "nextflow run ${workflow.manifest.name} -profile <docker/singularity/.../institute> --input samplesheet.csv --outdir <OUTDIR>"
 
     UTILS_NFSCHEMA_PLUGIN(
@@ -84,6 +90,7 @@ workflow PIPELINE_INITIALISATION {
         before_text,
         after_text,
         command,
+        false,
     )
 
     // Check config provided to the pipeline
@@ -107,6 +114,8 @@ workflow PIPELINE_INITIALISATION {
         params.cf_chrom_len,
         params.chr_dir,
         params.cnvkit_reference,
+        params.contamination_resource,
+        params.contamination_resource_tbi,
         params.dbnsfp,
         params.dbnsfp_tbi,
         params.dbsnp,
@@ -115,6 +124,8 @@ workflow PIPELINE_INITIALISATION {
         params.dragmap,
         params.fasta,
         params.fasta_fai,
+        params.force_call_alleles,
+        params.force_call_alleles_tbi,
         params.germline_resource,
         params.germline_resource_tbi,
         params.input,
@@ -160,13 +171,13 @@ workflow PIPELINE_INITIALISATION {
         params.ascat_loci_rt,
         params.bcftools_annotations,
         params.bcftools_annotations_tbi,
-        params.bcftools_columns,
         params.bcftools_header_lines,
         params.build_only_index,
+        params.contamination_resource,
         params.dbsnp,
         params.fasta,
         params.germline_resource,
-        params.intervals,
+        intervalsParam(),
         params.joint_germline,
         params.joint_mutect2,
         params.known_indels,
@@ -191,7 +202,6 @@ workflow PIPELINE_INITIALISATION {
 
     emit:
     samplesheet = SAMPLESHEET_TO_CHANNEL.out.input_sample
-    versions
 }
 
 /*
@@ -207,7 +217,6 @@ workflow PIPELINE_COMPLETION {
     plaintext_email // boolean: Send plain-text email instead of HTML
     outdir //    path: Path to output directory where results will be published
     monochrome_logs // boolean: Disable ANSI colour codes in log output
-    hook_url //  string: hook URL for notifications
     multiqc_report //  string: Path to MultiQC report
 
     main:
@@ -224,18 +233,15 @@ workflow PIPELINE_COMPLETION {
                 plaintext_email,
                 outdir,
                 monochrome_logs,
-                multiqc_reports.getVal(),
+                multiqc_reports.isBound() ? multiqc_reports.getVal() : [],
             )
         }
 
         completionSummary(monochrome_logs)
-        if (hook_url) {
-            imNotification(summary_params, hook_url)
-        }
     }
 
     workflow.onError {
-        log.error("Pipeline failed. Please refer to troubleshooting docs: https://nf-co.re/docs/usage/troubleshooting")
+        log.error("Pipeline failed. Please refer to troubleshooting docs for common issues: https://nf-co.re/docs/running/troubleshooting")
     }
 }
 
@@ -248,6 +254,71 @@ workflow PIPELINE_COMPLETION {
 def validateInputParameters() {
     genomeExistsError()
     sparkAndBam()
+    parabricksMutectcallerIgnoredParams()
+    noIntervalsWithIntervals()
+    intervalsMatchReference()
+}
+
+// Exit if --no_intervals would ignore a user-provided --intervals file
+def noIntervalsWithIntervals() {
+    // params.intervals is filled from the genome config by default
+    def genome_intervals = params.genomes && params.genome ? params.genomes[params.genome]?.intervals : null
+    if (params.no_intervals && intervalsParam() && params.intervals != genome_intervals) {
+        error("`--intervals ${params.intervals}` and `--no_intervals` cannot be used together: `--no_intervals` would ignore the intervals file. Remove one of them.")
+    }
+}
+
+// Intervals are checked at start-up (before any process runs) only for a user-provided FAI and a BED file,
+// and only for steps that use intervals. Otherwise PREPARE_INTERVALS checks them once the FAI exists.
+def intervalsChecked() {
+    def intervals = intervalsParam()
+    return !!(intervals && !params.no_intervals && params.fasta_fai && intervals.toLowerCase().endsWith('.bed') && !(params.step in ['annotate', 'controlfreec']))
+}
+
+// Fail before any process starts when --intervals does not fit a user-provided FAI
+def intervalsMatchReference() {
+    if (intervalsChecked()) {
+        checkIntervalsWithinContigs(file(intervalsParam()), file(params.fasta_fai))
+    }
+}
+
+// Fail if any BED interval is on a contig missing from the FAI or ends past its contig
+def checkIntervalsWithinContigs(bed, fai) {
+    def contig_length = [:]
+    fai.eachLine { line ->
+        def fields = line.split('\t')
+        contig_length[fields[0]] = fields[1].toLong()
+    }
+    def unknown = [] as Set
+    def past_end = []     // first 3 examples only
+    def past_end_count = 0
+    bed.eachLine { line ->
+        if (line =~ /^(#|track|browser)/ || !line.trim()) return
+        def fields = line.split('\t')
+        if (fields.size() < 3 || !fields[2].isLong()) {
+            error("--intervals: expected tab-separated columns contig, start, end (end must be a number), got: ${line}")
+        }
+        def (contig, start, end) = fields
+        if (!contig_length.containsKey(contig)) {
+            unknown << contig
+        } else if (end.toLong() > contig_length[contig]) {
+            past_end_count += 1
+            if (past_end.size() < 3) {
+                past_end << "${contig}:${start}-${end} (${contig} is ${contig_length[contig]} bp)"
+            }
+        }
+    }
+    if (unknown) {
+        error("--intervals: contig(s) undefined in ${fai.name}: " + unknown.take(3).join(', '))
+    }
+    if (past_end_count) {
+        error("--intervals: ${past_end_count} interval(s) end past their contig in the reference (${fai.name}), for example: " + past_end.join(', '))
+    }
+}
+
+// `--intervals false` skips the genome intervals; Nextflow 26 passes it from the CLI as a string
+def intervalsParam() {
+    return params.intervals in [false, 'false'] ? null : params.intervals
 }
 
 // Exit pipeline if incorrect --genome key provided
@@ -258,12 +329,27 @@ def genomeExistsError() {
     }
 }
 
-//  Exit if trying to use "use_gatk_spark", "save_mapped": true and "save_output_as_bam"
+//  Exit if trying to use Spark markduplicates together with --save_mapped.
+//  Spark markduplicates requires name-sorted input, so the mapped alignment is
+//  produced name-sorted and cannot be indexed (or used downstream) regardless of
+//  whether it is saved as BAM or CRAM.
 def sparkAndBam() {
-    if (params.use_gatk_spark && params.save_mapped && params.save_output_as_bam) {
-        def error_string = "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" + "  The --use_gatk_spark option is not compatible with --save_mapped and --save_output_as_bam.\n" + "  If you want to save your bam files please swap to the normal gatk implementation.\n" + "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    if (params.use_gatk_spark && params.use_gatk_spark.contains('markduplicates') && params.save_mapped) {
+        def error_string = "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" + "  --use_gatk_spark with 'markduplicates' is not compatible with --save_mapped.\n" + "  Spark markduplicates requires name-sorted input, so the saved mapped\n" + "  alignment (BAM or CRAM) would be name-sorted and cannot be indexed.\n" + "  Either drop --save_mapped, or switch to the non-Spark markduplicates path.\n" + "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
         System.err.println(error_string)
         error(error_string)
+    }
+}
+
+// Warn about options that the Parabricks mutectcaller path cannot honor
+def parabricksMutectcallerIgnoredParams() {
+    if (params.tools && params.tools.split(',').contains('parabricks_mutectcaller')) {
+        if (params.joint_mutect2) {
+            log.warn("`--joint_mutect2` is not supported by Parabricks mutectcaller and is ignored for `parabricks_mutectcaller`: samples are called per tumor-normal pair or per tumor-only sample.")
+        }
+        if (params.ignore_soft_clipped_bases) {
+            log.warn("`--ignore_soft_clipped_bases` is not supported by Parabricks mutectcaller and is ignored for `parabricks_mutectcaller`: soft-clipped bases are used during calling.")
+        }
     }
 }
 

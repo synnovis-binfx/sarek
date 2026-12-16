@@ -48,11 +48,11 @@ def parseCustomMetrics(in_data, max_size=1024*1024*1):
         "metrics": picard.parse_metrics(sections[1], "\n"),
         "histogram": None
     }
-    
+
 def parseSamtoolsMetrics(in_data, fragments="both"):
     """
     Parses in the input Samtools Cram Stat file to extract % bases over Q30
-    
+
     :param in_data: Input metrics file
     :returns: Parsed metrics values.
     :rtype: dict
@@ -63,7 +63,7 @@ def parseSamtoolsMetrics(in_data, fragments="both"):
         prefixes = (fragments,)
     else:
         raise ValueError("fragments must be 'both', 'FFQ', or 'LFQ'")
-    
+
     total = 0
     over_q30 = 0
     over_q40 = 0
@@ -98,20 +98,20 @@ def parseSamtoolsMetrics(in_data, fragments="both"):
         sections = contents.strip(os.linesep).split(os.linesep * 2)
         header = [re.compile(r"^#+\s+").sub("", x) for x in sections[0].split(os.linesep)]
         joined = " ".join(header[:3])
-    
-    json_dict = { 
-                 "type": "samtools cram.stat", 
-                 "source": in_data, 
-                 'data': {"header": { 
-                     "flags": joined}, 
-                          "metrics" : {"Total Bases": total, "Bases >= Q30": over_q30, "% >= Q30": pct_q30, 
+
+    json_dict = {
+                 "type": "samtools cram.stat",
+                 "source": in_data,
+                 'data': {"header": {
+                     "flags": joined},
+                          "metrics" : {"Total Bases": total, "Bases >= Q30": over_q30, "% >= Q30": pct_q30,
                                        "Bases >= Q40": over_q40, "% >= Q40": pct_q40, "Average Insert Size": av_insert_size, "total processed reads": processed_reads}}}
     return json_dict
 
 def parseumihistogram(in_data):
     with open(in_data, 'r') as f:
         lines = f.readlines()
-    
+
     rows = []
     for line in lines[1:]:  # skip header
         values = line.strip().split('\t')
@@ -126,10 +126,10 @@ def parseumihistogram(in_data):
     total_count     = sum(r['count'] for r in rows)
     weighted_sum    = sum(r['family_size'] * r['count'] for r in rows)
     avg_family_size = weighted_sum / total_count
-    
-    json_dict = { 
-                 "type": "fgbio.groupreadsbyumi", 
-                 "source": in_data, 
+
+    json_dict = {
+                 "type": "fgbio.groupreadsbyumi",
+                 "source": in_data,
                  'data': {"metrics": {
                      "Total Count": total_count, "Weighted Count": weighted_sum,"Average UMI Duplication": avg_family_size }}}
     return json_dict
@@ -236,7 +236,7 @@ def aggregateMetrics(input_dir, output_file):
                 })
             except:
                 print (f, "not formatted right for parsing")
-        
+
         elif f.endswith("cram.stats"):
             '''Samtools Cram Stats'''
             try:
@@ -247,7 +247,7 @@ def aggregateMetrics(input_dir, output_file):
                 })
             except:
                 print(f, "not formatted right for parsing")
-                
+
         elif f.endswith("umi-grouped_histogram.txt"):
             '''FGBIO Group Reads by UMI'''
             try:
@@ -258,10 +258,10 @@ def aggregateMetrics(input_dir, output_file):
                 })
             except:
                 print(f, "not formatted right for parsing")
-            
+
         else:
             print(f+" not parsed")
-            
+
 
     # write metrics file
     with open(output_file,'w') as jsonMetrics:

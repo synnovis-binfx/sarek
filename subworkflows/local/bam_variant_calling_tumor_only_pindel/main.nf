@@ -6,7 +6,7 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL {
     input          // channel: [mandatory] [ meta, tumor_bam, tumor_bai ]
     fasta          // channel: [mandatory] [ fasta ]
     fai            // channel: [mandatory] [ fasta_fai ]
-    pindel_targets 
+    pindel_targets
     dict           // channel: /path/to/reference/fasta/dictionary
 
     main:
@@ -14,10 +14,10 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL {
 
     // Pindel wont work with split intervals
 
-    PINDEL(input, fasta, fai, pindel_targets) // Call SV variants in Pindel 
+    PINDEL(input, fasta, fai, pindel_targets) // Call SV variants in Pindel
 
     // only one  vcf from the pindel with no intervals /task split upstream ; so no collec/merge of vcf
-    
+
     //just run merge with single vcf
     //MERGE_PINDEL(PINDEL.out.vcf, dict)
 
@@ -26,10 +26,8 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL {
     //vcf = Channel.empty().mix(MERGE_PINDEL.out.vcf).map{ meta, vcf -> [ meta - meta.submap + [ variantcaller:'pindel' ], vcf ] }
     //tbi = Channel.empty().mix(MERGE_PINDEL.out.tbi).map{ meta, tbi -> [ meta - meta.subMap + [ variantcaller:'pindel' ], tbi ] }
 
-    versions = versions.mix(PINDEL.out.versions)
+    // emit:
+    // vcf
+    // tbi
 
-    emit:
-    //vcf
-    //tbi
-    versions
 }

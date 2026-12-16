@@ -25,7 +25,7 @@ process LOFREQ_COMPREHENSIVE {
     def args = task.ext.args ?: ''
     def args_indelqual = task.ext.args2 ?: ''
     def filter_args = task.ext.args3 ?: ''
-    
+
     def prefix = task.ext.prefix ?: "${meta.id}"
     def options_intervals = intervals ? "-l ${intervals}" : ""
 
@@ -42,10 +42,10 @@ process LOFREQ_COMPREHENSIVE {
     samtools_cram_remove += alignment_cram ? "    rm ${alignment_out}.bai\n " : ''
 
     def memory_samtools = (task.memory.mega*0.1).intValue() + 'M'
-    
+
     def cpu_call = (task.cpus - 1 as int)
-    
-    // no realigment as default - default for illumina and element is currently to realign. 
+
+    // no realigment as default - default for illumina and element is currently to realign.
     if (meta.seq_chemistry != 'element' && meta.seq_chemistry != 'illumina') {
         """
 
@@ -61,9 +61,9 @@ process LOFREQ_COMPREHENSIVE {
             -f $fasta \\
             -o ${prefix}_lofreq.bam \\
             $alignment_out
-     
+
             samtools index ${prefix}_lofreq.bam
-    
+
         # variant calling
         lofreq \\
             call-parallel \\
@@ -103,7 +103,7 @@ process LOFREQ_COMPREHENSIVE {
             -f $fasta \\
             $alignment_out \\
             -o ${prefix}_temp_lofreq_realign.bam \\
-       ##samtools sort (piping to samtools problematic ) 
+       ##samtools sort (piping to samtools problematic )
        samtools sort -T ./temp_${prefix}_samsort -m $memory_samtools -@ $task.cpus -o ${prefix}_lofreq_realign.bam ${prefix}_temp_lofreq_realign.bam
 
         # add correct tags for indels and index

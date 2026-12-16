@@ -1,5 +1,5 @@
 // Creates sample specific json file to be uploaded to SQVD
-// Curretly imports fastqc, samtools stats & readgroupsbyumi data 
+// Curretly imports fastqc, samtools stats & readgroupsbyumi data
 
 process EXPORT_TO_JSON_SQVD {
     tag "${meta.id}"

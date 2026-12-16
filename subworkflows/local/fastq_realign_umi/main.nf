@@ -25,7 +25,7 @@ workflow FASTQ_REALIGN_UMI {
 
     versions = Channel.empty()
     reports = Channel.empty()
-    
+
     reads = reads_bams.map{ meta, reads, ubam -> [ meta, reads ] }
     ubams = reads_bams.map{ meta, reads, ubam -> [ meta, ubam ] }
     dict.view()
@@ -67,15 +67,9 @@ workflow FASTQ_REALIGN_UMI {
     // Gather reports of all tools used
     reports = reports.mix(DRAGMAP_ALIGN.out.log)
 
-    // Gather versions of all tools used
-    versions = versions.mix(BWAMEM1_MEM.out.versions)
-    versions = versions.mix(BWAMEM2_MEM.out.versions)
-    versions = versions.mix(DRAGMAP_ALIGN.out.versions)
-    versions = versions.mix(SENTIEON_BWAMEM.out.versions)
 
     emit:
     bam      // channel: [ [meta], bam ]
     bai      // channel: [ [meta], bai ]
     reports
-    versions // channel: [ versions.yml ]
 }
