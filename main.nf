@@ -171,7 +171,7 @@ workflow NFCORE_SAREK {
     else {
         cnvkit_reference = channel.value([])
     }
-    
+
     // collect cnvkit-specific target bed for focused plotting
     if (params.tools && params.tools.split(',').contains('cnvkit')) {
         if (params.cnvkit_plot_targets_bed) {
@@ -184,7 +184,7 @@ workflow NFCORE_SAREK {
     else {
         cnvkit_plot_targets = Channel.value([])
     }
-    
+
     // collect pindel-specific target bed for focused calling
     if (params.tools && params.tools.split(',').contains('pindel')) {
         if (params.pindel_targets_bed) {
@@ -379,7 +379,7 @@ workflow NFCORE_SAREK {
         params.adapter_fasta_r1 ? Channel.fromPath(params.adapter_fasta_r1).collect() : [],
         params.adapter_fasta_r2 ? Channel.fromPath(params.adapter_fasta_r2).collect() : [],
         pindel_targets,
-        
+
     )
 
     emit:

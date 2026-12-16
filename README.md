@@ -20,24 +20,29 @@
 [![Get help on Slack](http://img.shields.io/badge/slack-nf--core%20%23sarek-4A154B?labelColor=000000&logo=slack)](https://nfcore.slack.com/channels/sarek)[![Follow on Bluesky](https://img.shields.io/badge/bluesky-%40nf__core-1185fe?labelColor=000000&logo=bluesky)](https://bsky.app/profile/nf-co.re)[![Follow on Mastodon](https://img.shields.io/badge/mastodon-nf__core-6364ff?labelColor=FFFFFF&logo=mastodon)](https://mstdn.science/@nf_core)[![Watch on YouTube](http://img.shields.io/badge/youtube-nf--core-FF0000?labelColor=000000&logo=youtube)](https://www.youtube.com/c/nf-core)
 
 ## Introduction
+
 ### SEGLH customization
-- Forked and customized repo for development of upgraded/updated pipelines for next generation SEGLH cancer (DNA) NGS assays 
-- Initial target pipleine for Trinity/Aviti panHaem DNA assay. 
+
+- Forked and customized repo for development of upgraded/updated pipelines for next generation SEGLH cancer (DNA) NGS assays
+- Initial target pipleine for Trinity/Aviti panHaem DNA assay.
 
 ### Current base customizations
+
 - Mutect2, Lofreq and Vardict variant callers base configuration - for dev and validation. Specific filtering per variant caller set-up.
 - UMI pathway configuration , including additional trimming step prior to UMI consensus calling using cutadapt
 - general configuration parameters in place for testing (with Trinity chemistry focus)
 - synnovis.config added for custom control of publishing (per sample) and custom docker usage.
 
-### SEGLH remaining development tasks 
-- New PON development  for both Mutect2 and CNVkit . Integral and incorporated to validation work/runs.
+### SEGLH remaining development tasks
+
+- New PON development for both Mutect2 and CNVkit . Integral and incorporated to validation work/runs.
 - Configure and validate Mutect2 and second variant caller (currently Lofreq ; potentially replace with vardict task for fall-back compatibility - not currently offered in sarek)
 - Scope options for combining variant caller outputs as merged output (currently independant outputs favoured due to potential for loosing metadata)
 - Add CNVkit functionality (currently for MLL PTD)
 - Add QC parsing/consolidation step for DSS SQVD use, as per current MGP/LGP DNAnexus and Snappy pipelines
 
 ### Nf-core readme generic sarek background
+
 **nf-core/sarek** is a workflow designed to detect variants on whole genome or targeted sequencing data. Initially designed for Human, and Mouse, it can work on any species with a reference genome. Sarek can also handle tumour / normal pairs and could include additional relapses.
 
 The pipeline is built using [Nextflow](https://www.nextflow.io), a workflow tool to run tasks across multiple compute infrastructures in a very portable manner. It uses Docker/Singularity containers making installation trivial and results highly reproducible. The [Nextflow DSL2](https://www.nextflow.io/docs/latest/dsl2.html) implementation of this pipeline uses one container per process which makes it much easier to maintain and update software dependencies. Where possible, these processes have been submitted to and installed from [nf-core/modules](https://github.com/nf-core/modules) in order to make them available to all nf-core pipelines, and to everyone within the Nextflow community!
@@ -55,7 +60,7 @@ It's listed on [Elixir - Tools and Data Services Registry](https://bio.tools/nf-
 Depending on the options and samples provided, the pipeline can currently perform the following:
 
 - Form consensus reads from UMI sequences (`fgbio`)
-- Sequencing quality control and trimming (enabled by `--trim_fastq`) (`FastQC`, `fastp`) . SEGLH customizations: `--trim_umi` added for in UMI workflow extended trimmimng prior to consensus calling. 
+- Sequencing quality control and trimming (enabled by `--trim_fastq`) (`FastQC`, `fastp`) . SEGLH customizations: `--trim_umi` added for in UMI workflow extended trimmimng prior to consensus calling.
 - Contamination removal (`BBSplit`, enabled by `--tools bbsplit`)
 - Map Reads to Reference (`BWA-mem`, `BWA-mem2`, `dragmap` or `Sentieon BWA-mem`)
 - Process BAM file (`GATK MarkDuplicates`, `GATK BaseRecalibrator` and `GATK ApplyBQSR` or `Sentieon LocusCollector` and `Sentieon Dedup`)
@@ -75,7 +80,7 @@ Depending on the options and samples provided, the pipeline can currently perfor
   - `Parabricks MutectCaller` (GPU-accelerated)
   - `Parabricks DeepVariant` (GPU-accelerated)
   - `indexcov`
-  - `Lofreq`. SEGLH customizations: `LoFreq_comp` (with lofreq realignment and base quality recalibration for indels) 
+  - `Lofreq`. SEGLH customizations: `LoFreq_comp` (with lofreq realignment and base quality recalibration for indels)
   - `Manta`
   - `mpileup`
   - `MSIsensor2`
@@ -120,30 +125,34 @@ nextflow run nf-core/sarek \
    --input samplesheet.csv \
    --outdir <OUTDIR>
 ```
+
 SEGLH example running:
+
 ```
 ./nextflow-25.10.2-dist run main.nf \
   --input /path/to/input_samplesheet.csv \
   -params-file resources/synnovis_configs/dev_panHaem_params.yaml \
   --genome synnovis_hg38
   --resources /path/to/sarek/resources \
-  --genome_resources /path/to/genome/reference/files \ 
+  --genome_resources /path/to/genome/reference/files \
   --outdir test1 \
   -profile docker \
   -c resources/synnovis_configs/synnovis.config
 ```
-Parameter explanations:
- - `--igenome` refers to the set of reference files defined in the igenomes.config.  "synnovis" is a custom config defined for synnovis-hosted reference files
- - `--genome_resources` is the base of the path used to find the reference files in the synnovis igenome config. This allows both local and dx paths to be given.
- - `--resources` is the path to the set of target files and bed files for the panel.
 
+Parameter explanations:
+
+- `--igenome` refers to the set of reference files defined in the igenomes.config. "synnovis" is a custom config defined for synnovis-hosted reference files
+- `--genome_resources` is the base of the path used to find the reference files in the synnovis igenome config. This allows both local and dx paths to be given.
+- `--resources` is the path to the set of target files and bed files for the panel.
 
 > [!WARNING]
 > Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).
 
- DX run example:
- ```
- dx run applet-J9zPzjpK9gJKYvqF37xQqb9f \
+DX run example:
+
+```
+dx run applet-J9zPzjpK9gJKYvqF37xQqb9f \
 --destination project-J9yvKq2KfjJPjYbkYxKPzYjZ:/initial_test \
 -ioutdir='results' \
 -iinput=project-J9yvKq2KfjJPjYbkYxKPzYjZ:/initial_test/dx_samplesheet.csv \
@@ -157,6 +166,7 @@ Parameter explanations:
 --priority high \
 --name <RUN_NAME>
 ```
+
 `-inextflow_params_file` maps to the -params-file nextflow arg (i.e., dev_panHaem_params.yaml from local example above)
 `-inextflow_soft_confs` maps to the -c/--config nextflow arg (i.e., synnovis.config from local example above)
 

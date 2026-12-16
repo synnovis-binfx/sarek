@@ -53,7 +53,7 @@ process PINDEL_PINDEL {
         -f $fasta \\
         ${targets} \\
         -i pindel.cfg
-    
+
     pindel2vcf -P ${prefix} -r $fasta -R $args3 -d $args4 -e $args5 -v ${prefix}_combined_variants.vcf
 
     """

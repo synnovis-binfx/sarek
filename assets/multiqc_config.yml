@@ -106,7 +106,6 @@ sp:
   dedup_metrics:
     fn: "*.metrics.multiqc.tsv"
 
-
 mosdepth_config:
   general_stats_coverage:
     - 10

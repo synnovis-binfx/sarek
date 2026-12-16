@@ -33,7 +33,7 @@ process SAMTOOLS_DEPTH {
         ${positions} \\
         -o ${prefix}.tsv \\
         ${bam} \\
-    && mawk '{FS="\\t"; OFS=FS} {print \$1,\$2-1,\$2,\$3}' ${prefix}.tsv  | mawk '{FS="\\t"; OFS=FS} \$4 !=0' > ${prefix}.bedgraph    
+    && mawk '{FS="\\t"; OFS=FS} {print \$1,\$2-1,\$2,\$3}' ${prefix}.tsv  | mawk '{FS="\\t"; OFS=FS} \$4 !=0' > ${prefix}.bedgraph
     """
 
     stub:

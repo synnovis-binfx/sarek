@@ -75,7 +75,7 @@ workflow FASTQ_PREPROCESS_GATK {
     umigrouphist            = Channel.empty()
 
     // PREPROCESSING
-    
+
     if (params.step == 'mapping') {
 
         // STEP 0: QC & TRIM
@@ -97,7 +97,7 @@ workflow FASTQ_PREPROCESS_GATK {
 
             bam_converted_from_fastq = FASTQ_CREATE_UMI_CONSENSUS_FGBIO.out.consensusbam.map{ meta, bam -> [ meta, bam, [] ] } //
             umigrouphist = FASTQ_CREATE_UMI_CONSENSUS_FGBIO.out.umigrouphist
-           
+
             // for fgbio just have samtools fastq step in CONVERT_FASTQ_UMI
             // Convert back to fastq for further preprocessing
             // fasta are not needed when converting bam to fastq -> [ id:"fasta" ], []
@@ -117,7 +117,7 @@ workflow FASTQ_PREPROCESS_GATK {
             reads_for_fastp = input_fastq
         }
 
-        // Trimming and/or splitting 
+        // Trimming and/or splitting
         if (params.trim_fastq || params.split_fastq > 0 || params.umi_location) {
 
             save_trimmed_fail = false

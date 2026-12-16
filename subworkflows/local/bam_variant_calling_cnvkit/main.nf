@@ -30,7 +30,7 @@ workflow BAM_VARIANT_CALLING_CNVKIT {
     //CNVKIT_CALL(CNVKIT_BATCH.out.cns.map{ meta, cns -> [meta, cns[2], []]})
 
     // Call and plot module for custom calling copy number and plotting (using output from call) and input VCF for LOH/BAF @asmith
-    if (params.cnv_custom_call_and_plot) { 
+    if (params.cnv_custom_call_and_plot) {
         cns_in = CNVKIT_BATCH.out.cns.map{ meta, cns -> [meta, cns[2]]}
         vcf_bam_collect = cns_in.join(cram).join(CNVKIT_BATCH.out.cnr).map{ meta, cns, bam_, vcf_, normal_, cnr -> [meta, cns, cnr, vcf_]}
         CNVKIT_CUSTOM_CALL_AND_PLOT(vcf_bam_collect, cnvkit_plot_targets) // now using cnvkit LOI for targeted plotting
@@ -42,7 +42,7 @@ workflow BAM_VARIANT_CALLING_CNVKIT {
         CNVKIT_EXPORT(CNVKIT_CALL.out.cns)
         cnv_calls_out = CNVKIT_CALL.out.cns
     }
-        
+
 
     ch_genemetrics = CNVKIT_BATCH.out.cnr.join(CNVKIT_BATCH.out.cns).map{ meta, cnr, cns -> [meta, cnr, cns[2]]}
     CNVKIT_GENEMETRICS(ch_genemetrics)

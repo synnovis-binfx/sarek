@@ -1,36 +1,36 @@
 ## currently running under sarak version 3.6.0 as latest not working for AWS pulls. So reverting to use older nextflow version:
 ## example run '../../nextflow_dist/nextflow-25.10.2-dist run main.nf -params-file test_params.yaml -profile docker --outdir test3_out --igenomes=ignore`
-input: './resources/synnovis_configs/samplesheet_test_panhaem.csv'
-outdir: './test_results/'
+input: "./resources/synnovis_configs/samplesheet_test_panhaem.csv"
+outdir: "./test_results/"
 split_fastq: 0
-rp_intervals: '/assay_targets/panHaem/QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted_with_calr_csf3r_merged.bed'
+rp_intervals: "/assay_targets/panHaem/QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted_with_calr_csf3r_merged.bed"
 wes: true
-aligner: 'bwa-mem'
-tools: 'lofreq,mutect2,cnvkit,vardict,pindel,manta'
+aligner: "bwa-mem"
+tools: "lofreq,mutect2,cnvkit,vardict,pindel,manta"
 trim_fastq: false
 trim_fastq_umi: false
 trim_fastq_umi_cutadapt: true
 split_fastq_umi: 0
 interleaved_umi: true
 auto_trim_adapter_umi: true
-rp_adapter_fasta_r1: '/assay_targets/trinity_adapters/trinity_phased_adapters.fa'
-rp_adapter_fasta_r2: '/assay_targets/trinity_adapters/trinity_phased_adapters_r2.fa'
+rp_adapter_fasta_r1: "/assay_targets/trinity_adapters/trinity_phased_adapters.fa"
+rp_adapter_fasta_r2: "/assay_targets/trinity_adapters/trinity_phased_adapters_r2.fa"
 trim_fileR1_operation: "-a"
 trim_fileR2_operation: "-A"
 ignore_soft_clipped_bases: false
 normalize_vcfs: true
 filter_vcfs: true
-bcftools_filter_mutect2: "-e \"(FILTER!='PASS' && FILTER!~'haplotype' && FILTER!~'germline' && FILTER!~'strand_bias' && FILTER!~'panel_of_normals') ||  FILTER~'base_qual' ||  FILTER~'clustered_events' || FILTER~'multiallelic' ||  FILTER~'weak_evidence' || FILTER~'orientation' || FILTER~'slippage' || MAX(AF[*]) < 0.02\""
-bcftools_filter_criteria: "-e \"AF < 0.02\""
-bcftools_filter_lofreq: "-e \"HRUN > 10 || AF < 0.02 || QUAL < 10 || (INFO/DP4[2] + INFO/DP4[3]) < 2\""
-bcftools_filter_vardict: "-e \"(FILTER!='PASS' && FILTER!~'Bias' && FILTER!~'MSI15') || FILTER~'Q10' || FILTER~'q25' || FILTER~'NM5.25' || (FORMAT/AF < 0.02) || (FORMAT/VD < 2) || ( (FORMAT/VD < 3) && ((MQ < 55.0 && NM > 1.0) || (MQ < 60.0 && NM > 2.0) || (FORMAT/DP < 2) || (QUAL < 40.0)) )\""
-skip_tools: 'baserecalibrator,baserecalibrator_report,markduplicates,vcftools'
+bcftools_filter_mutect2: '-e "(FILTER!=''PASS'' && FILTER!~''haplotype'' && FILTER!~''germline'' && FILTER!~''strand_bias'' && FILTER!~''panel_of_normals'') ||  FILTER~''base_qual'' ||  FILTER~''clustered_events'' || FILTER~''multiallelic'' ||  FILTER~''weak_evidence'' || FILTER~''orientation'' || FILTER~''slippage'' || MAX(AF[*]) < 0.02"'
+bcftools_filter_criteria: '-e "AF < 0.02"'
+bcftools_filter_lofreq: '-e "HRUN > 10 || AF < 0.02 || QUAL < 10 || (INFO/DP4[2] + INFO/DP4[3]) < 2"'
+bcftools_filter_vardict: '-e "(FILTER!=''PASS'' && FILTER!~''Bias'' && FILTER!~''MSI15'') || FILTER~''Q10'' || FILTER~''q25'' || FILTER~''NM5.25'' || (FORMAT/AF < 0.02) || (FORMAT/VD < 2) || ( (FORMAT/VD < 3) && ((MQ < 55.0 && NM > 1.0) || (MQ < 60.0 && NM > 2.0) || (FORMAT/DP < 2) || (QUAL < 40.0)) )"'
+skip_tools: "baserecalibrator,baserecalibrator_report,markduplicates,vcftools"
 #cnvkit reference below is a default for current mgp4 panel; requires updating
-rp_cnvkit_reference: '/assay_targets/panHaem/referencePON_filtered_43_liftover_to_38_reannotate.cnn'
-rp_cnvkit_plot_targets_bed: '/assay_targets/panHaem/PanHaem_cnvkit_targets.bed'
+rp_cnvkit_reference: "/assay_targets/panHaem/referencePON_filtered_43_liftover_to_38_reannotate.cnn"
+rp_cnvkit_plot_targets_bed: "/assay_targets/panHaem/PanHaem_cnvkit_targets.bed"
 cnv_custom_call_and_plot: true
-#trinity simplified umi_read_structure; phased part of adapter trimmed in cutadapt after umi extraction to read header: 
-umi_read_structure: '7M+T 7M+T'
+#trinity simplified umi_read_structure; phased part of adapter trimmed in cutadapt after umi extraction to read header:
+umi_read_structure: "7M+T 7M+T"
 discard_untrimmed_umi: true
 seq_platform: "element"
 vardict_args: "-f 0.02 -z -c 1 -S 2 -E 3 -g 4 -I 200 -X 1 -Q 20 --mfreq 0.15 "
@@ -40,15 +40,15 @@ mutect_filters: "--min-median-base-quality 25 --min-median-mapping-quality 10 --
 lofreq_args: "--call-indels --min-alt-bq 20 --min-bq 20 --min-cov 1 -a 1 -b 1 --no-default-filter"
 lofreq_indelqual_args: "--uniform 35,35"
 lofreq_filter_args: "--verbose -v 2 -a 0.02 --sb-incl-indels --sb-alpha 0.001 --sb-mtc fdr --print-all"
-rp_pindel_targets_bed: '/assay_targets/panHaem/Panhaem_pindel_targets.bed'
-pindel_args: '-M 6 -k'
+rp_pindel_targets_bed: "/assay_targets/panHaem/Panhaem_pindel_targets.bed"
+pindel_args: "-M 6 -k"
 mosdepth_thresholds: "20,100,200,300,400,500,600,800,1000"
 mosdepth_quantize: "0:5:100:200:300:400:500:600:700:800"
 samtools_depth: "-q 15 -J -d 0"
 snv_consensus_calling: true
 consensus_min_count: 2
-fgbio_consensus: '--error-rate-pre-umi 45 --error-rate-post-umi 45'
-fgBioFilter_minReads: '1'
-fgBioFilter_minBaseq: '25'
-fgBioFilter_maxBaseErrorRate: '0.15'
+fgbio_consensus: "--error-rate-pre-umi 45 --error-rate-post-umi 45"
+fgBioFilter_minReads: "1"
+fgBioFilter_minBaseq: "25"
+fgBioFilter_maxBaseErrorRate: "0.15"
 json_sqvd: true

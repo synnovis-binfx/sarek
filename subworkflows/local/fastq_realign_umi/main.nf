@@ -25,7 +25,7 @@ workflow FASTQ_REALIGN_UMI {
 
     versions = Channel.empty()
     reports = Channel.empty()
-    
+
     reads = reads_bams.map{ meta, reads, ubam -> [ meta, reads ] }
     ubams = reads_bams.map{ meta, reads, ubam -> [ meta, ubam ] }
     dict.view()

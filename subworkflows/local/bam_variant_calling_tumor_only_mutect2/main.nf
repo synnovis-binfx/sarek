@@ -144,9 +144,9 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_MUTECT2 {
         .join(calculatecontamination_out_seg)
         .join(calculatecontamination_out_cont)
         .map { meta, vcf_, tbi_, stats_, artifactprior, seg, cont -> [meta, vcf_, tbi_, stats_, artifactprior, seg, cont, []] }
-    
+
     FILTERMUTECTCALLS(vcf_to_filter, fasta, fai, dict)
-    
+
 
     // Handle filtered vs unfiltered output
     // vcf_mutect2 and tbi_mutect2 should always contain usable output:

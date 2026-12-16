@@ -181,7 +181,7 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_ALL {
             cnvkit_plot_targets,
         )
     }
-    
+
     // PARABRICKS MUTECTCALLER
     cram_parabricks_mutectcaller = cram_tumor_only.filter { _meta, _normal_cram, _normal_crai, _tumor_cram, _tumor_crai ->
         tools && tools.split(',').contains('parabricks_mutectcaller')
@@ -232,7 +232,7 @@ workflow BAM_VARIANT_CALLING_TUMOR_ONLY_ALL {
         //vcf_pindel = BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL.out.vcf
         //tbi_pindel = BAM_VARIANT_CALLING_TUMOR_ONLY_PINDEL.out.tbi
     }
-    
+
     //vardict
     if (tools && tools.split(',').contains('vardict')) {
         BAM_VARIANT_CALLING_TUMOR_ONLY_VARDICTJAVA(

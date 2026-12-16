@@ -23,7 +23,7 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
     fai                       // channel: [optional] /path/to/reference/fasta_fai, needed for Sentieon
     map_index                 // channel: [mandatory] Pre-computed mapping index
     groupreadsbyumi_strategy  // string:  [mandatory] grouping strategy - default: "Adjacency"
-    adapter_fasta_r1          // channel: [optional] collected file path for r1 adapter sequences 
+    adapter_fasta_r1          // channel: [optional] collected file path for r1 adapter sequences
     adapter_fasta_r2          // channel: [optional] collected file path for r2 adapter sequences
     aligner                   // string:  [mandatory] aligner used to map the reads, e.g. "bwa-mem2"
 
@@ -74,7 +74,7 @@ workflow FASTQ_CREATE_UMI_CONSENSUS_FGBIO {
     } else {
          reads_for_alignment = BAM2FASTQ.out.reads
     }
-    
+
 
     // appropriately tagged interleaved FASTQ reads are mapped to the reference
     // bams will not be sorted (hence, sort = false)

@@ -9,7 +9,7 @@ process CNVKIT_CUSTOM_CALL_AND_PLOT {
 
     input:
     tuple val(meta) , path(cns), path(cnr), path(vcf)
-    path(plot_targets) 
+    path(plot_targets)
 
     output:
     tuple val(meta), path("*.cns"), emit: cns       , optional: true
@@ -32,7 +32,7 @@ process CNVKIT_CUSTOM_CALL_AND_PLOT {
         $args \\
         -o ${prefix}.cns \\
         && cnvkit.py scatter ${cnr} -s ${prefix}.cns -v ${vcf} ${vcf_args} -o ${prefix}.pdf \\
-        && cnvkit.py scatter ${cnr} -s ${prefix}.cns --range-list ${plot_targets} -v ${vcf} ${vcf_args} -o ${prefix}_loci_of_interest.pdf 
+        && cnvkit.py scatter ${cnr} -s ${prefix}.cns --range-list ${plot_targets} -v ${vcf} ${vcf_args} -o ${prefix}_loci_of_interest.pdf
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

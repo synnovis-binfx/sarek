@@ -1,13 +1,17 @@
-## Qiagen supplied bed files used 
+## Qiagen supplied bed files used
+
 - "QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted.bed" = qiagen probes +/-12bp for expected covered regions
-- Later Qiagen supplied consolidated roi file used for design = QIAseq_xHYB.CXHS-11459Z-00.roi.bed 
-## KB workings to produce PanHaem bed files at KCH 
+- Later Qiagen supplied consolidated roi file used for design = QIAseq_xHYB.CXHS-11459Z-00.roi.bed
+
+## KB workings to produce PanHaem bed files at KCH
+
 ### Input Files
 
 - **BED** Bedmaker Exons & UTRs +/- 15bp
 - **BED** Qiagen Probes
 
 ### Processing
+
 1. Use Panel Spec (Transcripts) to build "Bedmaker.bed" using Bedmaker & UCSC Database
 2. `bedtools merge -i Qiagen_Probes.bed > Qiagen_Merged.bed`
 3. `bedtools intersect -wa -f 0.35 -F 0.025 -a bedmaker.bed -b Qiagen_Merged.bed > PanHaem_Genes.bed`
@@ -18,6 +22,7 @@
 8. `bedtools sort -i ./PanHaem_Full.bed > PanHaem_Full.sorted.bed`
 
 ### Diagram
+
 ```mermaid
 graph TD;
     A[Panel Spec]
@@ -51,19 +56,21 @@ graph TD;
     G ~~~ I
     N --> I
     G ==o O
-    
+
 ```
 
 ## AS workings for bedmaker sense check (for genes only)
-- bedmaker provided with latest lab transcript list and run for those specific transcripts only with 15bp pad and including UTRs (marked in output).
-- Where exon hot spots required only, all other exons removed - exons identified via UCSC table browser using refseq track and table using supplied transcript list. - pasted into excel list. 3 genes not identied via refseq where pull out via gencodev5 and known genes. 
-- All UTRs removed apart from that required in ANKRD26.
-- findings after bedtools subtract operations indicate the bedmarker padding off by 1bp 5' for all exons and no pad where coding exon runs into UTR. Everying else found in KB genes file and withing Qiagen design file (roi_covered file). 
-- UTRs also retained in KB Genes bed file. 
 
+- bedmaker provided with latest lab transcript list and run for those specific transcripts only with 15bp pad and including UTRs (marked in output).
+- Where exon hot spots required only, all other exons removed - exons identified via UCSC table browser using refseq track and table using supplied transcript list. - pasted into excel list. 3 genes not identied via refseq where pull out via gencodev5 and known genes.
+- All UTRs removed apart from that required in ANKRD26.
+- findings after bedtools subtract operations indicate the bedmarker padding off by 1bp 5' for all exons and no pad where coding exon runs into UTR. Everying else found in KB genes file and withing Qiagen design file (roi_covered file).
+- UTRs also retained in KB Genes bed file.
 
 ## history of additional bed file work:
+
 - `bedtools subtract -b QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted.bed -a PanHaem_Full.merged.bed: `
+
 ```
 chr1	1825496	1825514	GNB1_exon_3,GNB1_utr5_3
 chr1	36466859	36466923	CSF3R_exon_17	added back to qiagen file
@@ -95,9 +102,10 @@ chrX	101375316	101375329	BTK_exon_2,BTK_utr5_2
 chrX	124022515	124022577	STAG2_exon_3,STAG2_utr5_3
 chrX	130005172	130005202	BCORL1_exon_2,BCORL1_utr5_2
 ```
+
 - calR from above is special case where we require coverage over exon 9 but need to place probes either side of known deletion loci - hence predicted drop in coverage
-- CALR_exon_9 and CSF3R_exon_17 added  to QIagen deign file to make super-set (minus additional non-targeted UTRs) : 
-`QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted_with_calr_csf3r_merged.bed`
+- CALR_exon_9 and CSF3R_exon_17 added to QIagen deign file to make super-set (minus additional non-targeted UTRs) :
+  `QIAseq_xHYB.CXHS-11459Z-00.roi-covered-QGEN-ONLY_sorted_with_calr_csf3r_merged.bed`
 
 Also performed below operations:
 
